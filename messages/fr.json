@@ -1,0 +1,61 @@
+{
+  "navigation": {
+    "home": "Accueil",
+    "features": "Fonctionnalités",
+    "solutions": "Solutions",
+    "pricing": "Tarification",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "Boostez Vos Opérations Numériques",
+    "subtitle": "Plateforme complète de livraison et de commande avec solutions en marque blanche, gestion de fidélité et orchestration de livraison",
+    "cta_primary": "Commencer",
+    "cta_secondary": "Voir la Démo"
+  },
+  "features": {
+    "title": "Fonctionnalités Puissantes pour les Entreprises Modernes",
+    "subtitle": "Tout ce dont vous avez besoin pour gérer vos opérations de livraison et de commande",
+    "ordering": {
+      "title": "Commande en Marque Blanche",
+      "description": "Plateforme de commande en ligne multi-sites et multi-marques pour application, web, kiosque et centre d'appels"
+    },
+    "loyalty": {
+      "title": "Fidélité et Engagement",
+      "description": "Créez des expériences et des récompenses avec des campagnes ciblées et des insights clients"
+    },
+    "delivery": {
+      "title": "Gestion de Livraison",
+      "description": "Outils robustes de dispatch et d'orchestration de livraison pour des opérations efficaces"
+    },
+    "portal": {
+      "title": "Portail de Gestion",
+      "description": "Contrôle complet de votre marketplace, marchands et offres"
+    },
+    "payments": {
+      "title": "Paiements Intégrés",
+      "description": "Traitement des paiements transparent avec plusieurs options de passerelle de paiement"
+    },
+    "analytics": {
+      "title": "Analyses en Temps Réel",
+      "description": "Insights profonds sur vos opérations, ventes et comportement des clients"
+    }
+  },
+  "solutions": {
+    "title": "Solutions Conçues pour l'Échelle",
+    "restaurant": "Restaurants",
+    "retail": "Commerce de Détail",
+    "grocery": "Épicerie",
+    "marketplace": "Marchés"
+  },
+  "cta": {
+    "title": "Prêt à Transformer Votre Entreprise?",
+    "description": "Rejoignez des centaines d'entreprises utilisant Delivapp pour booster leurs opérations numériques",
+    "button": "Commencer l'Essai Gratuit"
+  },
+  "footer": {
+    "product": "Produit",
+    "company": "Entreprise",
+    "resources": "Ressources",
+    "legal": "Légal"
+  }
+}

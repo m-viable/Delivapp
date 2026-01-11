@@ -1,0 +1,61 @@
+{
+  "navigation": {
+    "home": "Inicio",
+    "features": "Características",
+    "solutions": "Soluciones",
+    "pricing": "Precios",
+    "contact": "Contacto"
+  },
+  "hero": {
+    "title": "Impulsa Tus Operaciones Digitales",
+    "subtitle": "Plataforma completa de entregas y pedidos con soluciones de marca blanca, gestión de lealtad y orquestación de entregas",
+    "cta_primary": "Comenzar",
+    "cta_secondary": "Ver Demo"
+  },
+  "features": {
+    "title": "Características Poderosas para Negocios Modernos",
+    "subtitle": "Todo lo que necesitas para gestionar tus operaciones de entrega y pedidos",
+    "ordering": {
+      "title": "Pedidos de Marca Blanca",
+      "description": "Plataforma de pedidos en línea multi-ubicación y multi-marca para aplicación, web, kiosco y centro de llamadas"
+    },
+    "loyalty": {
+      "title": "Lealtad y Compromiso",
+      "description": "Crea experiencias y recompensas con campañas dirigidas y conocimientos de clientes"
+    },
+    "delivery": {
+      "title": "Gestión de Entregas",
+      "description": "Herramientas robustas de despacho y orquestación de entregas para operaciones eficientes"
+    },
+    "portal": {
+      "title": "Portal de Gestión",
+      "description": "Control completo sobre tu mercado, comerciantes y ofertas"
+    },
+    "payments": {
+      "title": "Pagos Integrados",
+      "description": "Procesamiento de pagos sin interrupciones con múltiples opciones de pasarela de pago"
+    },
+    "analytics": {
+      "title": "Análisis en Tiempo Real",
+      "description": "Información profunda sobre tus operaciones, ventas y comportamiento del cliente"
+    }
+  },
+  "solutions": {
+    "title": "Soluciones Construidas para Escalar",
+    "restaurant": "Restaurantes",
+    "retail": "Comercio Minorista",
+    "grocery": "Supermercados",
+    "marketplace": "Mercados"
+  },
+  "cta": {
+    "title": "¿Listo para Transformar Tu Negocio?",
+    "description": "Únete a cientos de negocios que usan Delivapp para impulsar sus operaciones digitales",
+    "button": "Comenzar Prueba Gratuita"
+  },
+  "footer": {
+    "product": "Producto",
+    "company": "Compañía",
+    "resources": "Recursos",
+    "legal": "Legal"
+  }
+}

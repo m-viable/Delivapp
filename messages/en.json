@@ -1,0 +1,61 @@
+{
+  "navigation": {
+    "home": "Home",
+    "features": "Features",
+    "solutions": "Solutions",
+    "pricing": "Pricing",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "Power Your Digital Operations",
+    "subtitle": "Complete delivery and ordering platform with white-label solutions, loyalty management, and delivery orchestration",
+    "cta_primary": "Get Started",
+    "cta_secondary": "View Demo"
+  },
+  "features": {
+    "title": "Powerful Features for Modern Businesses",
+    "subtitle": "Everything you need to run your delivery and ordering operations",
+    "ordering": {
+      "title": "White-Label Ordering",
+      "description": "Multi-location, multi-brand online ordering platform for app, web, kiosk, and call-center"
+    },
+    "loyalty": {
+      "title": "Loyalty & Engagement",
+      "description": "Build experiences and rewards with targeted campaigns and customer insights"
+    },
+    "delivery": {
+      "title": "Delivery Management",
+      "description": "Robust dispatching and delivery orchestration tools for efficient operations"
+    },
+    "portal": {
+      "title": "Management Portal",
+      "description": "Complete control over your marketplace, merchants, and offerings"
+    },
+    "payments": {
+      "title": "Integrated Payments",
+      "description": "Seamless payment processing with multiple payment gateway options"
+    },
+    "analytics": {
+      "title": "Real-time Analytics",
+      "description": "Deep insights into your operations, sales, and customer behavior"
+    }
+  },
+  "solutions": {
+    "title": "Solutions Built for Scale",
+    "restaurant": "Restaurants",
+    "retail": "Retail",
+    "grocery": "Grocery",
+    "marketplace": "Marketplaces"
+  },
+  "cta": {
+    "title": "Ready to Transform Your Business?",
+    "description": "Join hundreds of businesses using Delivapp to power their digital operations",
+    "button": "Start Free Trial"
+  },
+  "footer": {
+    "product": "Product",
+    "company": "Company",
+    "resources": "Resources",
+    "legal": "Legal"
+  }
+}
