@@ -15,9 +15,10 @@ export default async function LocaleLayout({
   params: { locale: string };
 }) {
   const messages = await getMessages();
+  const isRTL = locale === 'he';
 
   return (
-    <html lang={locale}>
+    <html lang={locale} dir={isRTL ? 'rtl' : 'ltr'}>
       <body className="font-sans antialiased">
         <NextIntlClientProvider messages={messages}>
           {children}
