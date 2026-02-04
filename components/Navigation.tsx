@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
+import Image from 'next/image';
 
 const locales = [
   { code: 'en', name: 'English', flag: '🇺🇸' },
@@ -32,7 +33,14 @@ export default function Navigation() {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center">
-            <span className="text-2xl font-bold gradient-text">Delivapp</span>
+            <Image
+              src="/delivapp-logo.svg"
+              alt="Delivapp Logo"
+              width={160}
+              height={40}
+              priority
+              className="h-10 w-auto"
+            />
           </div>
 
           {/* Desktop Navigation */}
