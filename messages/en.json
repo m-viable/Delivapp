@@ -1,0 +1,396 @@
+{
+  "navigation": {
+    "restaurants": "Restaurants",
+    "delivery": "Delivery Companies",
+    "partners": "Partners",
+    "drivers": "For Drivers",
+    "contact": "Get Started",
+    "restaurantsDropdown": {
+      "businessTypes": "Business Types",
+      "chains": "Chains",
+      "franchises": "Franchises",
+      "groups": "Restaurant Groups",
+      "individual": "Independent Restaurants",
+      "solutions": "Solutions",
+      "onlineOrdering": "Online Ordering",
+      "kiosk": "Self-Service Kiosk",
+      "ordersAggregation": "Orders Aggregation",
+      "multiFleet": "Multi-Fleet Access",
+      "resources": "Resources",
+      "compareProviders": "Compare vs Miley",
+      "findDelivery": "Find a delivery provider",
+      "findMarketer": "Find a marketer",
+      "joinFacebook": "Join our Facebook community"
+    },
+    "deliveryDropdown": {
+      "platform": "Fleet Management Platform",
+      "backupFleet": "Backup Fleet Network",
+      "newCustomers": "Restaurant Network Access",
+      "findCouriers": "Courier Recruitment",
+      "advertise": "Advertise Your Services",
+      "marketplace": "White-Label Marketplace"
+    },
+    "driversDropdown": {
+      "findJob": "Find a Job",
+      "findJobDesc": "Join 19,000 couriers across Israel"
+    }
+  },
+  "hero": {
+    "label": "Online Commerce Infrastructure for Restaurants",
+    "subtitle": "Israel's largest food delivery network",
+    "tagline": "All tools and providers in one place",
+    "cta": "See How It Works"
+  },
+  "stats": {
+    "channels": "30+",
+    "channelsLabel": "Ordering channels",
+    "restaurants": "2,600",
+    "restaurantsLabel": "Restaurant locations",
+    "fleets": "19",
+    "fleetsLabel": "Fleets",
+    "couriers": "19,000",
+    "couriersLabel": "Couriers"
+  },
+  "valueProps": {
+    "restaurants": {
+      "title": "For Restaurants",
+      "subtitle": "Don't negotiate fleet agreements yourself — we handle the complexity",
+      "multiFleet": {
+        "title": "Multi-Fleet Access",
+        "description": "Connect to 19 delivery providers. Choose the best option. Always have backup."
+      },
+      "aggregation": {
+        "title": "All Orders in One Place",
+        "description": "Aggregate orders from marketplaces, POS, website, and app into a single interface."
+      },
+      "independence": {
+        "title": "Independence from Aggregators",
+        "description": "Build your direct-to-consumer sales channel outside Wolt and 10bis."
+      },
+      "simplicity": {
+        "title": "We Handle the Hard Parts",
+        "description": "Pre-negotiated agreements, facilitated onboarding. Just focus on your food."
+      }
+    },
+    "delivery": {
+      "title": "For Delivery Companies",
+      "subtitle": "Technology infrastructure + access to the restaurant network",
+      "platform": {
+        "title": "Fleet Management Technology",
+        "description": "Dispatch, tracking, and operations management built for delivery."
+      },
+      "network": {
+        "title": "Restaurant Network Access",
+        "description": "Tap into 2,600 connected restaurants across Israel."
+      },
+      "backup": {
+        "title": "Backup Fleet Connections",
+        "description": "Connect to other fleets for overflow capacity when you need it."
+      },
+      "marketplace": {
+        "title": "White-Label Marketplace",
+        "description": "Launch your own branded marketplace with OnTime."
+      }
+    }
+  },
+  "features": {
+    "title": "Complete Infrastructure for Online Food Commerce",
+    "subtitle": "Technology + network access + pre-negotiated partnerships",
+    "ordering": {
+      "title": "Online Ordering",
+      "description": "Website, app, kiosk, and integrations for all your sales channels"
+    },
+    "loyalty": {
+      "title": "Loyalty Program",
+      "description": "Built-in customer retention tools and rewards system"
+    },
+    "delivery": {
+      "title": "Multi-Fleet Delivery",
+      "description": "Access to 19 delivery providers with automatic fleet selection"
+    },
+    "management": {
+      "title": "Order Aggregation",
+      "description": "Single dashboard for all orders from every channel"
+    },
+    "payments": {
+      "title": "Payment Processing",
+      "description": "Integrated payments with automatic reconciliation"
+    },
+    "analytics": {
+      "title": "Analytics & Insights",
+      "description": "Real-time data on orders, customers, and performance"
+    }
+  },
+  "solutions": {
+    "title": "One Platform, Many Tools for Everyone",
+    "subtitle": "Infrastructure for the entire food delivery ecosystem",
+    "restaurant": {
+      "title": "Restaurants",
+      "description": "From chains to independent restaurants — sell online, choose your fleet, keep your customers"
+    },
+    "delivery": {
+      "title": "Delivery Companies",
+      "description": "Fleet technology, marketplace tools, and access to 2,600 restaurants"
+    }
+  },
+  "differentiators": {
+    "title": "Why DelivApp",
+    "subtitle": "Not just technology — infrastructure",
+    "breadth": {
+      "title": "Broader Offering",
+      "description": "Not just aggregation — full ordering, kiosk, loyalty, and fleet management"
+    },
+    "access": {
+      "title": "Simpler Access",
+      "description": "Pre-negotiated agreements, facilitated onboarding, no paperwork headaches"
+    },
+    "infrastructure": {
+      "title": "True Infrastructure",
+      "description": "We own the value chain end-to-end, so you don't have to figure out partnerships"
+    }
+  },
+  "cta": {
+    "title": "Ready to simplify your delivery operations?",
+    "subtitle": "Join 2,600 restaurants already powered by DelivApp",
+    "button": "Get Started",
+    "pricing": "Starting at ₪399/month",
+    "stats": {
+      "businesses": "2,600 Restaurants",
+      "orders": "2.5M Orders/Year",
+      "cities": "70+ Cities"
+    }
+  },
+  "opportunities": {
+    "title": "Network Opportunities",
+    "subtitle": "Connect with restaurants, delivery companies, and talent across Israel",
+    "livePostings": "Live postings from the network",
+    "filters": {
+      "searchPlaceholder": "Search opportunities, companies, locations...",
+      "type": "Type",
+      "allTypes": "All Types",
+      "drivers": "Drivers",
+      "staff": "Staff",
+      "marketers": "Marketers",
+      "location": "Location",
+      "sort": "Sort By",
+      "mostRecent": "Most Recent",
+      "urgentFirst": "Urgent First"
+    },
+    "views": {
+      "list": "List",
+      "map": "Map"
+    },
+    "map": {
+      "legend": "Map Legend",
+      "opportunitiesCount": "Opportunities count",
+      "clickCity": "Click on a city marker to see opportunities",
+      "showAll": "Show all"
+    },
+    "showing": "Showing",
+    "opportunities": "opportunities",
+    "createPosting": "Create Posting",
+    "respond": "Respond",
+    "loadMore": "Load More Opportunities",
+    "urgent": "Urgent",
+    "types": {
+      "drivers": "Drivers",
+      "staff": "Staff",
+      "marketers": "Marketing"
+    },
+    "postedBy": {
+      "restaurant": "Restaurant",
+      "delivery": "Delivery Company"
+    },
+    "networkCta": {
+      "title": "Join Israel's Largest Food Delivery Network",
+      "subtitle": "Post opportunities and connect with the right partners",
+      "restaurants": "Restaurants",
+      "couriers": "Couriers",
+      "fleets": "Delivery Fleets",
+      "joinButton": "Join the Network"
+    }
+  },
+  "logos": {
+    "title": "Trusted by 2,600+ restaurants and delivery companies",
+    "stats": {
+      "restaurants": "Restaurants",
+      "fleets": "Delivery Fleets",
+      "cities": "Cities Covered",
+      "orders": "Orders per Year"
+    }
+  },
+  "testimonials": {
+    "title": "Wall of Love",
+    "subtitle": "See what our customers say about DelivApp",
+    "filters": {
+      "all": "All",
+      "restaurants": "Restaurants",
+      "delivery": "Delivery Companies"
+    },
+    "badge": {
+      "restaurant": "Restaurant",
+      "delivery": "Delivery Company"
+    },
+    "showMore": "Show More Reviews",
+    "showLess": "Show Less"
+  },
+  "customerApps": {
+    "badge": "Customer Apps",
+    "title": "Apps Powered by DelivApp",
+    "subtitle": "Download apps from restaurants using our platform",
+    "downloads": "downloads",
+    "ctaText": "Want your own branded app? We can build it for you.",
+    "ctaButton": "Get Your App",
+    "viewAll": "View All Apps"
+  },
+  "textMarquee": {
+    "statement1": "One platform for the entire ecosystem",
+    "statement2": "19 fleets, 2,600 restaurants",
+    "statement3": "Technology that just works",
+    "statement4": "Built for Israel's food market"
+  },
+  "howItWorks": {
+    "title": "How It",
+    "titleEmphasis": "Works",
+    "subtitle": "Three simple steps to transform your delivery operations",
+    "connect": {
+      "title": "Connect",
+      "description": "Sign up and connect your restaurant or fleet to our network. We handle the technical integration with all major platforms."
+    },
+    "configure": {
+      "title": "Configure",
+      "description": "Set up your preferences, choose your delivery partners, and customize your ordering channels to match your business."
+    },
+    "launch": {
+      "title": "Launch",
+      "description": "Go live with your new delivery infrastructure. Start receiving orders and managing deliveries from day one."
+    },
+    "cta": "Start Your Journey"
+  },
+  "findProvider": {
+    "badge": "Delivery Network",
+    "title": "Find a Delivery Provider",
+    "subtitle": "Discover which delivery services operate in your city",
+    "stats": {
+      "cities": "72",
+      "citiesLabel": "Cities Covered",
+      "providers": "19",
+      "providersLabel": "Delivery Providers",
+      "districts": "6",
+      "districtsLabel": "Districts"
+    },
+    "filters": {
+      "searchPlaceholder": "Search by city name...",
+      "district": "District",
+      "allDistricts": "All Districts",
+      "provider": "Provider",
+      "allProviders": "All Providers"
+    },
+    "districts": {
+      "north": "North",
+      "haifa": "Haifa Area",
+      "center": "Center",
+      "telAviv": "Tel Aviv Area",
+      "jerusalem": "Jerusalem Area",
+      "south": "South"
+    },
+    "providers": {
+      "delivappFleet": "DelivApp-Powered Fleet",
+      "mishlocha": "Mishlocha",
+      "wolt": "Wolt",
+      "gett": "Gett",
+      "haat": "Haat"
+    },
+    "views": {
+      "list": "List",
+      "map": "Map",
+      "showAll": "Show all"
+    },
+    "showing": "Showing",
+    "cities": "cities",
+    "availableProviders": "Available Providers",
+    "providersCount": "providers",
+    "noProviders": "No providers available",
+    "noCitiesFound": "No cities found matching your criteria",
+    "tryDifferentFilters": "Try different filters or search terms",
+    "selectDistrict": "Select a district on the map to see cities",
+    "citiesInDistrict": "cities in this district",
+    "cta": {
+      "title": "Can't Find Your City?",
+      "subtitle": "Join DelivApp and we'll help connect you with the right delivery providers for your location",
+      "button": "Contact Us"
+    }
+  },
+  "comparison": {
+    "badge": "Compare & Save",
+    "title": "DelivApp vs Miley",
+    "subtitle": "See how much you can save with transparent, unlimited pricing",
+    "withDelivApp": "With DelivApp you get",
+    "headToHead": "Head-to-Head Comparison",
+    "feature": "Feature",
+    "unlimited": "Unlimited",
+    "none": "None",
+    "includedInFirstMonth": "Included in 1st month",
+    "inGrowthPlan": "In Growth plan",
+    "allPlans": "All plans",
+    "features": {
+      "monthlyPrice": "Monthly Price",
+      "ordersIncluded": "Orders Included",
+      "overageCost": "Overage Cost per Order",
+      "users": "Users Included",
+      "setupFee": "Setup Fee",
+      "ownDrivers": "Own Delivery Drivers",
+      "courierApp": "Courier App",
+      "dispatchManager": "Dispatch Manager",
+      "routeOptimization": "Route Optimization"
+    },
+    "calculator": {
+      "title": "Cost Calculator",
+      "subtitle": "Enter your usage to compare real costs",
+      "monthlyOrders": "Monthly Orders",
+      "users": "Number of Users",
+      "brands": "Number of Brands",
+      "kdsScreens": "KDS Screens Needed",
+      "plan": "Plan",
+      "monthly": "Monthly",
+      "firstMonth": "First Month",
+      "year1": "Year 1 Total",
+      "recommended": "Recommended",
+      "savingsLabel": "Your Annual Savings with DelivApp",
+      "perYear": "per year vs cheapest Miley plan"
+    },
+    "advantages": {
+      "unlimited": {
+        "title": "Unlimited Orders",
+        "description": "No per-order fees. Grow your business without worrying about overage charges."
+      },
+      "setup": {
+        "title": "Setup Fee Included",
+        "description": "DelivApp setup fee includes your first month. Miley charges setup ON TOP of month 1."
+      },
+      "users": {
+        "title": "Unlimited Users",
+        "description": "Add as many team members as you need. No extra charges for additional users."
+      }
+    },
+    "disclaimer": "All prices shown without VAT. Prices per location. Data based on publicly available pricing as of January 2025."
+  },
+  "footer": {
+    "product": "Product",
+    "company": "Company",
+    "resources": "Resources",
+    "legal": "Legal",
+    "about": "About Us",
+    "careers": "Careers",
+    "blog": "Blog",
+    "docs": "Documentation",
+    "support": "Support",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "copyright": "© 2026 DelivApp. All rights reserved.",
+    "features": "Features",
+    "solutions": "Solutions",
+    "pricing": "Pricing",
+    "tagline": "Online commerce infrastructure for Israel's restaurant market"
+  }
+}

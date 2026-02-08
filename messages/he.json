@@ -1,0 +1,396 @@
+{
+  "navigation": {
+    "restaurants": "מסעדות",
+    "delivery": "חברות משלוחים",
+    "partners": "שותפים",
+    "drivers": "לשליחים",
+    "contact": "התחל עכשיו",
+    "restaurantsDropdown": {
+      "businessTypes": "סוגי עסקים",
+      "chains": "רשתות",
+      "franchises": "זכיינים",
+      "groups": "קבוצות מסעדות",
+      "individual": "מסעדות עצמאיות",
+      "solutions": "פתרונות",
+      "onlineOrdering": "הזמנות אונליין",
+      "kiosk": "קיוסק שירות עצמי",
+      "ordersAggregation": "איחוד הזמנות",
+      "multiFleet": "גישה לריבוי ציים",
+      "resources": "משאבים",
+      "compareProviders": "השוואה מול Miley",
+      "findDelivery": "מצא ספק משלוחים",
+      "findMarketer": "מצא איש שיווק",
+      "joinFacebook": "הצטרף לקהילת הפייסבוק שלנו"
+    },
+    "deliveryDropdown": {
+      "platform": "פלטפורמת ניהול צי",
+      "backupFleet": "רשת ציי גיבוי",
+      "newCustomers": "גישה לרשת המסעדות",
+      "findCouriers": "גיוס שליחים",
+      "advertise": "פרסם את השירותים שלך",
+      "marketplace": "מרקטפלייס במותג פרטי"
+    },
+    "driversDropdown": {
+      "findJob": "מצא עבודה",
+      "findJobDesc": "הצטרף ל-19,000 שליחים ברחבי ישראל"
+    }
+  },
+  "hero": {
+    "label": "תשתית מסחר מקוון למסעדות",
+    "subtitle": "רשת משלוחי המזון הגדולה בישראל",
+    "tagline": "כל הכלים והספקים במקום אחד",
+    "cta": "ראה איך זה עובד"
+  },
+  "stats": {
+    "channels": "30+",
+    "channelsLabel": "ערוצי הזמנות",
+    "restaurants": "2,600",
+    "restaurantsLabel": "סניפי מסעדות",
+    "fleets": "19",
+    "fleetsLabel": "ציים",
+    "couriers": "19,000",
+    "couriersLabel": "שליחים"
+  },
+  "valueProps": {
+    "restaurants": {
+      "title": "למסעדות",
+      "subtitle": "אל תנהל משא ומתן על הסכמי צי בעצמך — אנחנו מטפלים במורכבות",
+      "multiFleet": {
+        "title": "גישה לריבוי ציים",
+        "description": "התחבר ל-19 ספקי משלוחים. בחר את האופציה הטובה ביותר. תמיד יש גיבוי."
+      },
+      "aggregation": {
+        "title": "כל ההזמנות במקום אחד",
+        "description": "אחד הזמנות מאגרגטורים, קופות, אתר ואפליקציה לממשק אחד."
+      },
+      "independence": {
+        "title": "עצמאות מאגרגטורים",
+        "description": "בנה את ערוץ המכירות הישירות שלך מחוץ לוולט ולתן ביס."
+      },
+      "simplicity": {
+        "title": "אנחנו מטפלים בחלקים הקשים",
+        "description": "הסכמים מוסכמים מראש, הטמעה מונחית. רק תתמקד באוכל שלך."
+      }
+    },
+    "delivery": {
+      "title": "לחברות משלוחים",
+      "subtitle": "תשתית טכנולוגית + גישה לרשת המסעדות",
+      "platform": {
+        "title": "טכנולוגיית ניהול צי",
+        "description": "שיגור, מעקב וניהול תפעול שנבנה למשלוחים."
+      },
+      "network": {
+        "title": "גישה לרשת המסעדות",
+        "description": "היכנס ל-2,600 מסעדות מחוברות ברחבי ישראל."
+      },
+      "backup": {
+        "title": "חיבורי צי גיבוי",
+        "description": "התחבר לציים אחרים לקיבולת עודפת כשצריך."
+      },
+      "marketplace": {
+        "title": "מרקטפלייס במותג פרטי",
+        "description": "השק את המרקטפלייס הממותג שלך עם OnTime."
+      }
+    }
+  },
+  "features": {
+    "title": "תשתית מלאה למסחר מזון מקוון",
+    "subtitle": "טכנולוגיה + גישה לרשת + שותפויות מוסכמות מראש",
+    "ordering": {
+      "title": "הזמנות אונליין",
+      "description": "אתר, אפליקציה, קיוסק ואינטגרציות לכל ערוצי המכירה שלך"
+    },
+    "loyalty": {
+      "title": "תוכנית נאמנות",
+      "description": "כלי שימור לקוחות ומערכת תגמולים מובנית"
+    },
+    "delivery": {
+      "title": "משלוחים מרובי ציים",
+      "description": "גישה ל-19 ספקי משלוחים עם בחירת צי אוטומטית"
+    },
+    "management": {
+      "title": "איחוד הזמנות",
+      "description": "לוח בקרה אחד לכל ההזמנות מכל הערוצים"
+    },
+    "payments": {
+      "title": "עיבוד תשלומים",
+      "description": "תשלומים משולבים עם התאמה אוטומטית"
+    },
+    "analytics": {
+      "title": "אנליטיקס ותובנות",
+      "description": "מידע בזמן אמת על הזמנות, לקוחות וביצועים"
+    }
+  },
+  "solutions": {
+    "title": "פלטפורמה אחת, כלים רבים לכולם",
+    "subtitle": "תשתית לכל המערכת האקולוגית של משלוחי מזון",
+    "restaurant": {
+      "title": "מסעדות",
+      "description": "מרשתות ועד מסעדות עצמאיות — מכור אונליין, בחר את הצי שלך, שמור על הלקוחות שלך"
+    },
+    "delivery": {
+      "title": "חברות משלוחים",
+      "description": "טכנולוגיית צי, כלי מרקטפלייס וגישה ל-2,600 מסעדות"
+    }
+  },
+  "differentiators": {
+    "title": "למה DelivApp",
+    "subtitle": "לא רק טכנולוגיה — תשתית",
+    "breadth": {
+      "title": "היצע רחב יותר",
+      "description": "לא רק איחוד — הזמנות מלאות, קיוסק, נאמנות וניהול צי"
+    },
+    "access": {
+      "title": "גישה פשוטה יותר",
+      "description": "הסכמים מוסכמים מראש, הטמעה מונחית, בלי כאב ראש של ניירת"
+    },
+    "infrastructure": {
+      "title": "תשתית אמיתית",
+      "description": "אנחנו מחזיקים את שרשרת הערך מקצה לקצה, כך שאתה לא צריך להבין שותפויות"
+    }
+  },
+  "cta": {
+    "title": "מוכן לפשט את פעולות המשלוח שלך?",
+    "subtitle": "הצטרף ל-2,600 מסעדות שכבר מופעלות על ידי DelivApp",
+    "button": "התחל עכשיו",
+    "pricing": "החל מ-₪399 לחודש",
+    "stats": {
+      "businesses": "2,600 מסעדות",
+      "orders": "2.5M הזמנות בשנה",
+      "cities": "70+ ערים"
+    }
+  },
+  "opportunities": {
+    "title": "הזדמנויות ברשת",
+    "subtitle": "התחברו עם מסעדות, חברות משלוחים וכישרונות ברחבי ישראל",
+    "livePostings": "מודעות חיות מהרשת",
+    "filters": {
+      "searchPlaceholder": "חפש הזדמנויות, חברות, מיקומים...",
+      "type": "סוג",
+      "allTypes": "כל הסוגים",
+      "drivers": "נהגים",
+      "staff": "צוות",
+      "marketers": "משווקים",
+      "location": "מיקום",
+      "sort": "מיין לפי",
+      "mostRecent": "הכי חדש",
+      "urgentFirst": "דחוף קודם"
+    },
+    "views": {
+      "list": "רשימה",
+      "map": "מפה"
+    },
+    "map": {
+      "legend": "מקרא מפה",
+      "opportunitiesCount": "מספר הזדמנויות",
+      "clickCity": "לחץ על סמן עיר לצפייה בהזדמנויות",
+      "showAll": "הצג הכל"
+    },
+    "showing": "מציג",
+    "opportunities": "הזדמנויות",
+    "createPosting": "צור מודעה",
+    "respond": "הגב",
+    "loadMore": "טען עוד הזדמנויות",
+    "urgent": "דחוף",
+    "types": {
+      "drivers": "נהגים",
+      "staff": "צוות",
+      "marketers": "שיווק"
+    },
+    "postedBy": {
+      "restaurant": "מסעדה",
+      "delivery": "חברת משלוחים"
+    },
+    "networkCta": {
+      "title": "הצטרפו לרשת משלוחי המזון הגדולה בישראל",
+      "subtitle": "פרסמו הזדמנויות והתחברו עם השותפים הנכונים",
+      "restaurants": "מסעדות",
+      "couriers": "שליחים",
+      "fleets": "ציי משלוחים",
+      "joinButton": "הצטרף לרשת"
+    }
+  },
+  "logos": {
+    "title": "נבחרו על ידי 2,600+ מסעדות וחברות משלוחים",
+    "stats": {
+      "restaurants": "מסעדות",
+      "fleets": "ציי משלוחים",
+      "cities": "ערים מכוסות",
+      "orders": "הזמנות בשנה"
+    }
+  },
+  "testimonials": {
+    "title": "קיר האהבה",
+    "subtitle": "ראו מה הלקוחות שלנו אומרים על DelivApp",
+    "filters": {
+      "all": "הכל",
+      "restaurants": "מסעדות",
+      "delivery": "חברות משלוחים"
+    },
+    "badge": {
+      "restaurant": "מסעדה",
+      "delivery": "חברת משלוחים"
+    },
+    "showMore": "הצג עוד ביקורות",
+    "showLess": "הצג פחות"
+  },
+  "customerApps": {
+    "badge": "אפליקציות לקוחות",
+    "title": "אפליקציות המופעלות על ידי DelivApp",
+    "subtitle": "הורידו אפליקציות של מסעדות המשתמשות בפלטפורמה שלנו",
+    "downloads": "הורדות",
+    "ctaText": "רוצים אפליקציה ממותגת משלכם? אנחנו יכולים לבנות אותה עבורכם.",
+    "ctaButton": "קבל את האפליקציה שלך",
+    "viewAll": "צפה בכל האפליקציות"
+  },
+  "textMarquee": {
+    "statement1": "פלטפורמה אחת לכל המערכת האקולוגית",
+    "statement2": "19 ציים, 2,600 מסעדות",
+    "statement3": "טכנולוגיה שפשוט עובדת",
+    "statement4": "נבנה לשוק המזון הישראלי"
+  },
+  "howItWorks": {
+    "title": "איך זה",
+    "titleEmphasis": "עובד",
+    "subtitle": "שלושה צעדים פשוטים להפוך את פעולות המשלוח שלך",
+    "connect": {
+      "title": "התחבר",
+      "description": "הירשם וחבר את המסעדה או הצי שלך לרשת שלנו. אנחנו מטפלים באינטגרציה הטכנית עם כל הפלטפורמות הגדולות."
+    },
+    "configure": {
+      "title": "הגדר",
+      "description": "הגדר את ההעדפות שלך, בחר את שותפי המשלוח שלך והתאם את ערוצי ההזמנה לעסק שלך."
+    },
+    "launch": {
+      "title": "השק",
+      "description": "עלה לאוויר עם תשתית המשלוחים החדשה שלך. התחל לקבל הזמנות ולנהל משלוחים מהיום הראשון."
+    },
+    "cta": "התחל את המסע שלך"
+  },
+  "findProvider": {
+    "badge": "רשת המשלוחים",
+    "title": "מצא ספק משלוחים",
+    "subtitle": "גלה אילו שירותי משלוחים פועלים בעיר שלך",
+    "stats": {
+      "cities": "72",
+      "citiesLabel": "ערים מכוסות",
+      "providers": "19",
+      "providersLabel": "ספקי משלוחים",
+      "districts": "6",
+      "districtsLabel": "מחוזות"
+    },
+    "filters": {
+      "searchPlaceholder": "חפש לפי שם עיר...",
+      "district": "מחוז",
+      "allDistricts": "כל המחוזות",
+      "provider": "ספק",
+      "allProviders": "כל הספקים"
+    },
+    "districts": {
+      "north": "צפון",
+      "haifa": "אזור חיפה",
+      "center": "מרכז",
+      "telAviv": "אזור תל אביב",
+      "jerusalem": "אזור ירושלים",
+      "south": "דרום"
+    },
+    "providers": {
+      "delivappFleet": "צי DelivApp",
+      "mishlocha": "משלוחה",
+      "wolt": "Wolt",
+      "gett": "Gett",
+      "haat": "האט"
+    },
+    "views": {
+      "list": "רשימה",
+      "map": "מפה",
+      "showAll": "הצג הכל"
+    },
+    "showing": "מציג",
+    "cities": "ערים",
+    "availableProviders": "ספקים זמינים",
+    "providersCount": "ספקים",
+    "noProviders": "אין ספקים זמינים",
+    "noCitiesFound": "לא נמצאו ערים התואמות את הקריטריונים",
+    "tryDifferentFilters": "נסה מסננים או מונחי חיפוש שונים",
+    "selectDistrict": "בחר מחוז במפה לצפייה בערים",
+    "citiesInDistrict": "ערים במחוז זה",
+    "cta": {
+      "title": "לא מוצא את העיר שלך?",
+      "subtitle": "הצטרף ל-DelivApp ואנחנו נעזור לחבר אותך עם ספקי המשלוחים המתאימים למיקום שלך",
+      "button": "צור קשר"
+    }
+  },
+  "comparison": {
+    "badge": "השווה וחסוך",
+    "title": "DelivApp מול Miley",
+    "subtitle": "ראה כמה אתה יכול לחסוך עם תמחור שקוף וללא הגבלה",
+    "withDelivApp": "עם DelivApp אתה מקבל",
+    "headToHead": "השוואה ישירה",
+    "feature": "תכונה",
+    "unlimited": "ללא הגבלה",
+    "none": "אין",
+    "includedInFirstMonth": "כלול בחודש הראשון",
+    "inGrowthPlan": "בתוכנית Growth",
+    "allPlans": "כל התוכניות",
+    "features": {
+      "monthlyPrice": "מחיר חודשי",
+      "ordersIncluded": "הזמנות כלולות",
+      "overageCost": "עלות חריגה להזמנה",
+      "users": "משתמשים כלולים",
+      "setupFee": "דמי הקמה",
+      "ownDrivers": "שליחים עצמאיים",
+      "courierApp": "אפליקציית שליחים",
+      "dispatchManager": "מנהל שיגור",
+      "routeOptimization": "אופטימיזציית מסלולים"
+    },
+    "calculator": {
+      "title": "מחשבון עלויות",
+      "subtitle": "הזן את השימוש שלך כדי להשוות עלויות אמיתיות",
+      "monthlyOrders": "הזמנות חודשיות",
+      "users": "מספר משתמשים",
+      "brands": "מספר מותגים",
+      "kdsScreens": "מסכי KDS נדרשים",
+      "plan": "תוכנית",
+      "monthly": "חודשי",
+      "firstMonth": "חודש ראשון",
+      "year1": "סה״כ שנה 1",
+      "recommended": "מומלץ",
+      "savingsLabel": "החיסכון השנתי שלך עם DelivApp",
+      "perYear": "בשנה מול תוכנית Miley הזולה ביותר"
+    },
+    "advantages": {
+      "unlimited": {
+        "title": "הזמנות ללא הגבלה",
+        "description": "ללא עמלות לפי הזמנה. הגדל את העסק שלך בלי לדאוג מחיובי חריגה."
+      },
+      "setup": {
+        "title": "דמי הקמה כלולים",
+        "description": "דמי ההקמה של DelivApp כוללים את החודש הראשון. Miley גובה הקמה מעל חודש 1."
+      },
+      "users": {
+        "title": "משתמשים ללא הגבלה",
+        "description": "הוסף כמה חברי צוות שצריך. ללא חיובים נוספים למשתמשים נוספים."
+      }
+    },
+    "disclaimer": "כל המחירים מוצגים ללא מע\"מ. מחירים לסניף. מבוסס על תמחור פומבי נכון לינואר 2025."
+  },
+  "footer": {
+    "product": "מוצר",
+    "company": "חברה",
+    "resources": "משאבים",
+    "legal": "משפטי",
+    "about": "אודות",
+    "careers": "קריירה",
+    "blog": "בלוג",
+    "docs": "תיעוד",
+    "support": "תמיכה",
+    "privacy": "מדיניות פרטיות",
+    "terms": "תנאי שימוש",
+    "copyright": "© 2026 DelivApp. כל הזכויות שמורות.",
+    "features": "תכונות",
+    "solutions": "פתרונות",
+    "pricing": "מחירים",
+    "tagline": "תשתית מסחר מקוון לשוק המסעדות הישראלי"
+  }
+}

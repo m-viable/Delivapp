@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream-bg: #FFF5EB;
+  --primary-accent: #3B82F6;
+  --dark-text: #1F2937;
+}
+
+/* Apply fonts globally */
+html, body {
+  font-family: var(--font-montserrat), var(--font-heebo), 'Montserrat', 'Heebo', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  background-color: var(--cream-bg);
+  color: var(--dark-text);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Ensure all text inherits font */
+h1, h2, h3, h4, h5, h6, p, span, a, button, input, textarea, select, label {
+  font-family: inherit;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF5EB;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #BFDBFE;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3B82F6;
+}
+
+/* RTL Support for Hebrew */
+[dir="rtl"] {
+  text-align: right;
+  font-family: var(--font-heebo), 'Heebo', system-ui, sans-serif;
+}
+
+[dir="rtl"] .text-left {
+  text-align: right;
+}
+
+[dir="rtl"] .lg\:text-start {
+  text-align: right;
+}
+
+[dir="rtl"] .space-x-3 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-x-reverse: 1;
+}
+
+[dir="rtl"] .space-x-4 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-x-reverse: 1;
+}
+
+[dir="rtl"] .space-x-8 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-x-reverse: 1;
+}
+
+/* Fix flex direction for RTL */
+[dir="rtl"] .lg\:justify-start {
+  justify-content: flex-end;
+}
+
+/* Organic gradient blob animation */
+@keyframes blob {
+  0%, 100% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+  50% {
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+  }
+}
+
+.animate-blob {
+  animation: blob 8s ease-in-out infinite;
+}
+
+/* Blue glow effect */
+.glow-blue {
+  box-shadow: 0 0 60px 30px rgba(59, 130, 246, 0.3);
+}
+
+/* Font utility classes */
+.font-montserrat {
+  font-family: var(--font-montserrat), 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+.font-heebo {
+  font-family: var(--font-heebo), 'Heebo', system-ui, sans-serif !important;
+}
