@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 
-export default function Footer() {
+export default function Footer({ blogHref = '/blog' }: { blogHref?: string }) {
   const t = useTranslations('footer');
 
   return (
@@ -33,7 +33,7 @@ export default function Footer() {
             <ul className="space-y-2 text-sm">
               <li><a href="#" className="hover:text-white transition-colors">{t('about')}</a></li>
               <li><a href="#" className="hover:text-white transition-colors">{t('careers')}</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">{t('blog')}</a></li>
+              <li><a href={blogHref} className="hover:text-white transition-colors">{t('blog')}</a></li>
             </ul>
           </div>
 
