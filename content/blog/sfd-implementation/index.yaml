@@ -1,0 +1,48 @@
+author: Alina Fooks
+authorAvatar: ''
+date: '2025-12-01'
+heroImage: 'https://res.cloudinary.com/delivapp/image/upload/v1/blog/sfd-implementation-hero'
+readingTimeMinutes: 4
+tags:
+  - משלוחים
+  - הטמעה
+  - צמיחה
+category: case-study
+draft: false
+title_he: >-
+  מ-ווטסאפ לפלטפורמה אחת שמחזיקה קצב צמיחה — סיפור ההטמעה של DelivApp אצל
+  SFD
+title_en: >-
+  From WhatsApp to a Single Platform That Keeps Up with Growth — DelivApp's
+  Implementation at SFD
+title_ru: >-
+  От WhatsApp к единой платформе, которая выдерживает рост — история внедрения
+  DelivApp в SFD
+title_global_en: >-
+  From WhatsApp to 1,000 Daily Deliveries: How SFD Grew 600% After Switching to
+  DelivApp
+description_he: >-
+  איך SFD עברה מתפעול ידני בווטסאפ למערכת מרוכזת עם DelivApp וצמחה בכ-600%
+description_en: >-
+  How SFD moved from manual WhatsApp operations to a centralized system with
+  DelivApp and grew by about 600%
+description_ru: >-
+  Как SFD перешла от ручного управления в WhatsApp к централизованной системе с
+  DelivApp и выросла примерно на 600%
+description_global_en: >-
+  Case study: How a regional delivery company replaced manual WhatsApp-based
+  operations with a centralized platform and scaled 6x
+excerpt_he: >-
+  אם אתם גרים בצפון, יש סיכוי גבוה שכבר פגשתם את SFD. קשה להאמין שעד לפני
+  קצת יותר משנה הכול התנהל בווטסאפ. מאז שהתחלנו לעבוד יחד SFD גדלה בכ-600%.
+excerpt_en: >-
+  If you live in northern Israel, chances are you've already met SFD. Hard to
+  believe that just over a year ago everything was managed on WhatsApp. Since we
+  started working together, SFD has grown by about 600%.
+excerpt_ru: >-
+  Если вы живёте на севере Израиля, скорее всего вы уже встречали SFD. Трудно
+  поверить, что чуть больше года назад всё управлялось через WhatsApp. С начала
+  сотрудничества SFD выросла примерно на 600%.
+excerpt_global_en: >-
+  A regional delivery company was managing everything through WhatsApp. After
+  switching to DelivApp, they grew 600% and now handle ~1,000 deliveries daily.

@@ -86,7 +86,7 @@ export default function GlobalHome() {
         </div>
       </section>
 
-      <Footer />
+      <Footer blogHref="/blog" />
     </main>
   );
 }

@@ -1,0 +1,48 @@
+author: Alina Fooks
+authorAvatar: ''
+date: '2025-01-08'
+heroImage: 'https://res.cloudinary.com/delivapp/image/upload/v1/blog/gett-integration-hero'
+readingTimeMinutes: 4
+tags:
+  - משלוחים
+  - אינטגרציה
+  - שליחים
+category: integration
+draft: false
+title_he: >-
+  בלי מרקטפלייס באמצע, משלוח בזמן, פלטפורמה חכמה: איך Gett מספקת הזמנות
+  למסעדות דרך DelivApp
+title_en: >-
+  No Marketplace in the Middle, On-Time Delivery, Smart Platform: How Gett
+  Delivers Restaurant Orders via DelivApp
+title_ru: >-
+  Без маркетплейса посередине, доставка вовремя, умная платформа: как Gett
+  доставляет заказы ресторанов через DelivApp
+title_global_en: >-
+  How DelivApp and Gett Built a White-Label Delivery Integration That Preserves
+  Brand Identity
+description_he: >-
+  איך השילוב בין DelivApp ל-Gett מאפשר לעסקים לשלוח מהר ויעיל — מבלי לוותר
+  על המותג שלהם
+description_en: >-
+  How the DelivApp-Gett integration lets businesses deliver fast and efficiently
+  — without losing their brand
+description_ru: >-
+  Как интеграция DelivApp и Gett позволяет бизнесам доставлять быстро и
+  эффективно — не теряя свой бренд
+description_global_en: >-
+  A deep dive into how two delivery platforms integrated to create a scalable,
+  brand-preserving delivery model
+excerpt_he: >-
+  כמעט כל ישראלי מכיר את Gett. בכתבה הזו אנחנו מספרים איך השילוב בינינו
+  מאפשר לעסקים לשלוח מהר ויעיל — מבלי לוותר על המותג שלהם.
+excerpt_en: >-
+  Almost every Israeli knows Gett. In this article we share how our integration
+  lets businesses deliver fast and efficiently — without giving up their brand.
+excerpt_ru: >-
+  Почти каждый израильтянин знает Gett. В этой статье мы рассказываем, как наша
+  интеграция позволяет бизнесам доставлять быстро и эффективно — не теряя свой
+  бренд.
+excerpt_global_en: >-
+  When a ride-hailing giant and a restaurant delivery platform integrate,
+  restaurants get scalable delivery without losing brand ownership.

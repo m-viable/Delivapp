@@ -10,7 +10,13 @@ import CTA from '@/components/il/CTA';
 import ContactForm from '@/components/il/ContactForm';
 import Footer from '@/components/shared/Footer';
 
-export default function Home() {
+export default async function Home({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+
   return (
     <main className="min-h-screen">
       <Navigation />
@@ -23,7 +29,7 @@ export default function Home() {
       <Opportunities />
       <CTA />
       <ContactForm />
-      <Footer />
+      <Footer blogHref={`/il/${locale}/blog`} />
     </main>
   );
 }
