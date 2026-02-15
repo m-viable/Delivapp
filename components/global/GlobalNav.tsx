@@ -47,6 +47,8 @@ export default function GlobalNav() {
               <button
                 onClick={() => setRegionOpen(!regionOpen)}
                 className="flex items-center gap-1.5 text-dark-500 hover:text-dark-300 transition-colors text-xs"
+                aria-label="Select region and language"
+                aria-expanded={regionOpen}
               >
                 <GlobeIcon />
                 <span>EN</span>
@@ -99,6 +101,8 @@ export default function GlobalNav() {
           <button
             className="md:hidden text-white"
             onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileOpen}
           >
             <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               {mobileOpen ? (

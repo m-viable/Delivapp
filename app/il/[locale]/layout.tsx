@@ -1,10 +1,26 @@
-import { NextIntlClientProvider } from 'next-intl';
+import { NextIntlClientProvider, type AbstractIntlMessages } from 'next-intl';
 
 const IL_LOCALES = ['he', 'ru', 'en'] as const;
 type ILLocale = (typeof IL_LOCALES)[number];
 
-async function loadMessages(locale: ILLocale) {
-  return (await import(`../../../messages/il/${locale}.json`)).default;
+// Explicit import map to prevent path traversal via dynamic imports
+const MESSAGE_LOADERS: Record<ILLocale, () => Promise<AbstractIntlMessages>> = {
+  he: () => import('../../../messages/il/he.json').then((m) => m.default),
+  ru: () => import('../../../messages/il/ru.json').then((m) => m.default),
+  en: () => import('../../../messages/il/en.json').then((m) => m.default),
+};
+
+async function loadMessages(locale: ILLocale): Promise<AbstractIntlMessages> {
+  try {
+    return await MESSAGE_LOADERS[locale]();
+  } catch (error) {
+    console.error(`Failed to load messages for locale "${locale}":`, error);
+    // Fall back to Hebrew if the requested locale fails
+    if (locale !== 'he') {
+      return MESSAGE_LOADERS.he();
+    }
+    return {};
+  }
 }
 
 export default async function ILLocaleLayout({

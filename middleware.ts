@@ -13,14 +13,19 @@ export default function middleware(request: NextRequest) {
 
   // Validate IL locale — if someone hits /il/fr, redirect to default
   if (pathname.startsWith('/il/')) {
-    const segments = pathname.split('/');
-    const locale = segments[2]; // /il/{locale}/...
+    const segments = pathname.split('/').filter(Boolean); // filter empty segments from double slashes
+    const locale = segments[1]; // ['il', '{locale}', ...]
     if (locale && !IL_LOCALES.includes(locale)) {
-      const rest = segments.slice(3).join('/');
+      const rest = segments.slice(2).join('/');
       return NextResponse.redirect(
         new URL(`/il/${IL_DEFAULT_LOCALE}${rest ? '/' + rest : ''}`, request.url)
       );
     }
+
+    // Set x-locale header so root layout can read it for <html lang/dir>
+    const response = NextResponse.next();
+    response.headers.set('x-locale', locale || IL_DEFAULT_LOCALE);
+    return response;
   }
 
   return NextResponse.next();
@@ -28,7 +33,6 @@ export default function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/il',
-    '/il/:path*',
+    '/((?!_next|api|favicon.ico|.*\\.).*)',
   ],
 };

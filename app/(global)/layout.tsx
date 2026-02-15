@@ -10,7 +10,12 @@ export default async function GlobalLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const messages = (await import('../../messages/global/en.json')).default;
+  let messages = {};
+  try {
+    messages = (await import('../../messages/global/en.json')).default;
+  } catch (error) {
+    console.error('Failed to load global messages:', error);
+  }
 
   return (
     <NextIntlClientProvider locale="en" messages={messages}>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import { Montserrat, Heebo } from 'next/font/google';
 import './globals.css';
 
@@ -27,13 +28,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  // Read locale from middleware-set header for correct <html> lang/dir attributes
+  const headersList = await headers();
+  const locale = headersList.get('x-locale') || 'en';
+  const isRTL = locale === 'he';
+
   return (
-    <html lang="en" dir="ltr" className={`${montserrat.variable} ${heebo.variable}`}>
+    <html lang={locale} dir={isRTL ? 'rtl' : 'ltr'} className={`${montserrat.variable} ${heebo.variable}`}>
       <body className={`${montserrat.className} antialiased`}>
         {children}
       </body>
