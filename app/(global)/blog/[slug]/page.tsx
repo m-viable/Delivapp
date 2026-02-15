@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${post.title} - DelivApp Blog`,
     description: post.description,
+    robots: { index: true, follow: true },
   };
 }
 

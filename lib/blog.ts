@@ -1,10 +1,9 @@
 import { createReader } from '@keystatic/core/reader';
 import keystaticConfig from '../keystatic.config';
+import type { Market, ILLocale } from './markets';
 
 const reader = createReader(process.cwd(), keystaticConfig);
 
-type Market = 'global' | 'il';
-type ILLocale = 'he' | 'en' | 'ru';
 type ContentSuffix = 'he' | 'en' | 'ru' | 'global_en';
 
 function getContentSuffix(market: Market, locale: string): ContentSuffix {
@@ -24,8 +23,8 @@ export interface BlogPost {
   readingTimeMinutes: number;
   tags: readonly string[];
   category: string;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  content: any;
+  /** Markdoc AST node from Keystatic. null for listing views, populated for single post views. */
+  content: unknown;
 }
 
 export async function getAllPosts(

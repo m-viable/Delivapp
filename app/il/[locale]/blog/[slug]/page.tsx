@@ -1,4 +1,5 @@
 import { getPost, getAllSlugs } from '@/lib/blog';
+import { markets } from '@/lib/markets';
 import BlogPostLayout from '@/components/blog/BlogPostLayout';
 import Navigation from '@/components/il/Navigation';
 import Footer from '@/components/shared/Footer';
@@ -11,25 +12,26 @@ interface Props {
 
 export async function generateStaticParams() {
   const slugs = await getAllSlugs();
-  const locales = ['he', 'en', 'ru'];
-  return locales.flatMap((locale) =>
+  return markets.il.locales.flatMap((locale) =>
     slugs.map((slug) => ({ locale, slug }))
   );
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
-  const post = await getPost(slug, 'il', locale);
+  const validLocale = markets.il.locales.includes(locale as typeof markets.il.locales[number]) ? locale : markets.il.defaultLocale;
+  const post = await getPost(slug, 'il', validLocale);
   if (!post) return {};
   return {
     title: `${post.title} - DelivApp Blog`,
     description: post.description,
+    robots: { index: true, follow: true },
   };
 }
 
 export default async function ILBlogPostPage({ params }: Props) {
   const { locale, slug } = await params;
-  const validLocale = ['he', 'en', 'ru'].includes(locale) ? locale : 'he';
+  const validLocale = markets.il.locales.includes(locale as typeof markets.il.locales[number]) ? locale : markets.il.defaultLocale;
   const post = await getPost(slug, 'il', validLocale);
 
   if (!post) notFound();

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 
 interface BlogCardProps {
   slug: string;
@@ -44,11 +45,13 @@ export default function BlogCard({
       className="group block rounded-2xl bg-cream-50 border border-cream-200 overflow-hidden hover:shadow-lg transition-shadow"
     >
       {heroImage && (
-        <div className="aspect-[16/10] overflow-hidden">
-          <img
+        <div className="relative aspect-[16/10] overflow-hidden">
+          <Image
             src={heroImage}
-            alt={title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            alt={title || 'Blog post image'}
+            fill
+            className="object-cover group-hover:scale-105 transition-transform duration-300"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
         </div>
       )}

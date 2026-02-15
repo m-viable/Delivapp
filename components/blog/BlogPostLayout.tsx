@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import type { BlogPost } from '@/lib/blog';
 import BlogContent from './BlogContent';
 
@@ -38,10 +39,12 @@ export default function BlogPostLayout({
         {/* Author & date bar */}
         <div className="flex items-center gap-3 mb-6">
           {post.authorAvatar && (
-            <img
+            <Image
               src={post.authorAvatar}
-              alt={post.author}
-              className="w-10 h-10 rounded-full object-cover"
+              alt={post.author || 'Author'}
+              width={40}
+              height={40}
+              className="rounded-full object-cover"
             />
           )}
           <div className="text-sm text-dark-500">
@@ -64,17 +67,20 @@ export default function BlogPostLayout({
 
         {/* Hero image */}
         {post.heroImage && (
-          <div className="rounded-2xl overflow-hidden mb-10">
-            <img
+          <div className="relative rounded-2xl overflow-hidden mb-10 aspect-[16/9]">
+            <Image
               src={post.heroImage}
-              alt={post.title}
-              className="w-full h-auto"
+              alt={post.title || 'Blog post hero image'}
+              fill
+              className="object-cover"
+              priority
+              sizes="(max-width: 768px) 100vw, 896px"
             />
           </div>
         )}
 
         {/* Content */}
-        {post.content && <BlogContent content={post.content} />}
+        {post.content != null && <BlogContent content={post.content} />}
 
         {/* Tags */}
         {post.tags && post.tags.length > 0 && (
