@@ -58,7 +58,10 @@ export async function getAllPosts(
           category: post.category as string,
           content: null,
         } as BlogPost;
-      } catch {
+      } catch (error) {
+        if (process.env.NODE_ENV === 'development') {
+          console.error(`[blog] Failed to read post "${slug}":`, error);
+        }
         return null;
       }
     })
@@ -102,7 +105,10 @@ export async function getPost(
       category: post.category,
       content,
     };
-  } catch {
+  } catch (error) {
+    if (process.env.NODE_ENV === 'development') {
+      console.error(`[blog] Failed to read post "${slug}":`, error);
+    }
     return null;
   }
 }

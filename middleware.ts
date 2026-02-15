@@ -6,6 +6,11 @@ const IL_DEFAULT_LOCALE = 'he';
 export default function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // Block Keystatic admin UI in production
+  if (pathname.startsWith('/keystatic') && process.env.NODE_ENV !== 'development') {
+    return new NextResponse('Not found', { status: 404 });
+  }
+
   // Redirect /il to /il/he (default Israeli locale)
   if (pathname === '/il' || pathname === '/il/') {
     return NextResponse.redirect(new URL(`/il/${IL_DEFAULT_LOCALE}`, request.url));
@@ -33,6 +38,7 @@ export default function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!_next|api|keystatic|favicon.ico|.*\\.).*)',
+    // keystatic included so middleware can block it in production
+    '/((?!_next|api|favicon.ico|.*\\.).*)',
   ],
 };

@@ -1,5 +1,17 @@
 import { config, fields, collection } from '@keystatic/core';
 
+const CLOUDINARY_URL_DESCRIPTION =
+  'Cloudinary URL (must start with https://res.cloudinary.com/)';
+
+const cloudinaryUrl = (label: string) =>
+  fields.text({
+    label,
+    description: CLOUDINARY_URL_DESCRIPTION,
+    validation: {
+      length: { min: 0 },
+    },
+  });
+
 export default config({
   storage: {
     kind: 'local',
@@ -16,15 +28,9 @@ export default config({
 
         // --- Shared metadata ---
         author: fields.text({ label: 'Author Name' }),
-        authorAvatar: fields.text({
-          label: 'Author Avatar URL',
-          description: 'Cloudinary URL for author avatar',
-        }),
+        authorAvatar: cloudinaryUrl('Author Avatar URL'),
         date: fields.date({ label: 'Publish Date', validation: { isRequired: true } }),
-        heroImage: fields.text({
-          label: 'Hero Image URL',
-          description: 'Cloudinary URL for hero/banner image',
-        }),
+        heroImage: cloudinaryUrl('Hero Image URL'),
         readingTimeMinutes: fields.integer({
           label: 'Reading Time (minutes)',
           defaultValue: 5,
