@@ -27,7 +27,7 @@ jobs:
       - uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          prompt: |
+          direct_prompt: |
             Review this pull request for a Next.js 14 marketing website (DelivApp).
             Focus on:
             1. Security issues (XSS, injection, exposed secrets, RLS policies)
@@ -37,4 +37,4 @@ jobs:
             5. Accessibility (a11y) concerns
             6. Performance considerations
 
-            Provide a summary comment on the PR with findings categorized by severity.
+            Provide a summary with findings categorized by severity (Critical, Warning, Info).
