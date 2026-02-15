@@ -27,7 +27,10 @@ jobs:
       - uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          direct_prompt: |
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ github.event.pull_request.number }}
+
             Review this pull request for a Next.js 14 marketing website (DelivApp).
             Focus on:
             1. Security issues (XSS, injection, exposed secrets, RLS policies)
@@ -37,4 +40,9 @@ jobs:
             5. Accessibility (a11y) concerns
             6. Performance considerations
 
-            Provide a summary with findings categorized by severity (Critical, Warning, Info).
+            Use `gh pr comment` for top-level feedback.
+            Use `mcp__github_inline_comment__create_inline_comment` to highlight specific code issues.
+            Only post GitHub comments - don't submit review text as messages.
+
+          claude_args: |
+            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*)"
