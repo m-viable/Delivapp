@@ -90,7 +90,7 @@ export default function HowItWorks() {
           className="mt-16 text-center"
         >
           <a
-            href="#contact"
+            href="#contact-form"
             className="inline-flex items-center gap-3 px-8 py-4 bg-coral-500 text-white font-semibold rounded-full hover:bg-coral-400 transition-all hover:shadow-lg hover:shadow-coral-500/30"
           >
             {t('cta')}

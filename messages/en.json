@@ -375,6 +375,36 @@
     },
     "disclaimer": "All prices shown without VAT. Prices per location. Data based on publicly available pricing as of January 2025."
   },
+  "contactForm": {
+    "title": "Get in Touch",
+    "subtitle": "Ready to transform your delivery operations? Let's talk.",
+    "name": "Full Name",
+    "namePlaceholder": "Your full name",
+    "email": "Email",
+    "emailPlaceholder": "you@company.com",
+    "phone": "Phone",
+    "phonePlaceholder": "+972-50-000-0000",
+    "company": "Company",
+    "companyPlaceholder": "Your company name",
+    "businessType": "Business Type",
+    "businessTypePlaceholder": "Select your business type",
+    "types": {
+      "restaurant": "Restaurant",
+      "delivery": "Delivery Company",
+      "partner": "Partner",
+      "driver": "Driver / Courier",
+      "other": "Other"
+    },
+    "message": "Message",
+    "messagePlaceholder": "Tell us about your needs...",
+    "submit": "Send Message",
+    "submitting": "Sending...",
+    "error": "Something went wrong. Please try again.",
+    "success": {
+      "title": "Message Sent!",
+      "message": "Thank you for reaching out. We'll get back to you within 24 hours."
+    }
+  },
   "footer": {
     "product": "Product",
     "company": "Company",

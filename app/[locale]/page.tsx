@@ -7,6 +7,7 @@ import Testimonials from '@/components/Testimonials';
 import CustomerApps from '@/components/CustomerApps';
 import Opportunities from '@/components/Opportunities';
 import CTA from '@/components/CTA';
+import ContactForm from '@/components/ContactForm';
 import Footer from '@/components/Footer';
 
 export default function Home() {
@@ -21,6 +22,7 @@ export default function Home() {
       <CustomerApps />
       <Opportunities />
       <CTA />
+      <ContactForm />
       <Footer />
     </main>
   );

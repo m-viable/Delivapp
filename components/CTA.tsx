@@ -25,7 +25,7 @@ export default function CTA() {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
             <motion.a
-              href="#contact"
+              href="#contact-form"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="inline-block px-10 py-5 bg-dark-950 text-white rounded-full font-semibold text-lg hover:bg-dark-800 transition-all hover:shadow-xl"

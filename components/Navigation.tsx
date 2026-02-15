@@ -288,7 +288,7 @@ export default function Navigation() {
 
             {/* CTA Button */}
             <a
-              href="#contact"
+              href="#contact-form"
               className="hidden sm:block px-5 py-2.5 bg-primary-600 text-white text-sm font-medium rounded-full hover:bg-primary-700 transition-colors shadow-sm"
             >
               {t('contact')}
@@ -360,7 +360,7 @@ export default function Navigation() {
               {/* Mobile CTA */}
               <div className="pt-4 border-t border-gray-100">
                 <a
-                  href="#contact"
+                  href="#contact-form"
                   className="block w-full text-center px-5 py-3 bg-primary-600 text-white text-sm font-medium rounded-full hover:bg-primary-700 transition-colors"
                 >
                   {t('contact')}

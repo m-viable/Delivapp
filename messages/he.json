@@ -375,6 +375,36 @@
     },
     "disclaimer": "כל המחירים מוצגים ללא מע\"מ. מחירים לסניף. מבוסס על תמחור פומבי נכון לינואר 2025."
   },
+  "contactForm": {
+    "title": "צור קשר",
+    "subtitle": "מוכן לשנות את פעולות המשלוח שלך? בוא נדבר.",
+    "name": "שם מלא",
+    "namePlaceholder": "השם המלא שלך",
+    "email": "אימייל",
+    "emailPlaceholder": "you@company.com",
+    "phone": "טלפון",
+    "phonePlaceholder": "050-000-0000",
+    "company": "חברה",
+    "companyPlaceholder": "שם החברה שלך",
+    "businessType": "סוג עסק",
+    "businessTypePlaceholder": "בחר את סוג העסק שלך",
+    "types": {
+      "restaurant": "מסעדה",
+      "delivery": "חברת משלוחים",
+      "partner": "שותף",
+      "driver": "שליח / נהג",
+      "other": "אחר"
+    },
+    "message": "הודעה",
+    "messagePlaceholder": "ספר לנו על הצרכים שלך...",
+    "submit": "שלח הודעה",
+    "submitting": "שולח...",
+    "error": "משהו השתבש. אנא נסה שוב.",
+    "success": {
+      "title": "ההודעה נשלחה!",
+      "message": "תודה שפנית אלינו. נחזור אליך תוך 24 שעות."
+    }
+  },
   "footer": {
     "product": "מוצר",
     "company": "חברה",

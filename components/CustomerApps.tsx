@@ -205,7 +205,7 @@ export default function CustomerApps() {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
-              href="#contact"
+              href="#contact-form"
               className="px-8 py-4 bg-primary-600 text-white font-semibold rounded-full hover:bg-primary-500 transition-all hover:shadow-lg hover:shadow-primary-500/30"
             >
               {t('ctaButton')}

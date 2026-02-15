@@ -67,7 +67,7 @@ export default function Hero() {
           className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-20"
         >
           <a
-            href="#contact"
+            href="#contact-form"
             className="px-10 py-5 bg-dark-950 text-white font-semibold rounded-full hover:bg-dark-800 transition-all hover:shadow-xl hover:shadow-dark-950/20 text-lg"
           >
             {t('cta')}

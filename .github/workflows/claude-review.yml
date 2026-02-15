@@ -1,0 +1,43 @@
+name: Claude Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+  id-token: write
+
+jobs:
+  claude-review:
+    runs-on: ubuntu-latest
+    if: |
+      (github.event_name == 'pull_request') ||
+      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude'))
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ github.event.pull_request.number }}
+
+            Review this pull request for a Next.js 14 marketing website (DelivApp).
+            Focus on:
+            1. Security issues (XSS, injection, exposed secrets, RLS policies)
+            2. Bug detection and error handling
+            3. TypeScript type safety
+            4. Next.js best practices (App Router, server/client components)
+            5. Accessibility (a11y) concerns
+            6. Performance considerations
+
+            Use gh pr comment for top-level feedback.
+            Provide a summary comment on the PR with findings categorized by severity.

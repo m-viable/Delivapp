@@ -462,7 +462,7 @@ export default function FindDeliveryProvider() {
             {t('cta.subtitle')}
           </p>
           <a
-            href="#contact"
+            href="#contact-form"
             className="inline-flex items-center gap-2 px-8 py-4 bg-teal-500 text-white font-bold rounded-full hover:bg-teal-600 transition-colors"
           >
             {t('cta.button')}
