@@ -32,14 +32,18 @@ export default function Navigation() {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  const currentLocale = pathname.split('/')[1] || 'en';
-  const currentFlag = locales.find(l => l.code === currentLocale)?.flag || '🇺🇸';
+  // Path is /il/{locale}/... — locale is at index 2
+  const segments = pathname.split('/');
+  const currentLocale = segments[2] || 'he';
+  const currentFlag = locales.find(l => l.code === currentLocale)?.flag || '🇮🇱';
   const isRTL = currentLocale === 'he';
 
   const switchLocale = (locale: string) => {
-    const newPath = pathname.replace(`/${currentLocale}`, `/${locale}`);
-    router.push(newPath);
-    setIsLangOpen(false);
+    // Replace the locale segment (index 2) in /il/{locale}/...
+    const newSegments = [...segments];
+    newSegments[2] = locale;
+    // Hard navigation to re-run server component and load new messages
+    window.location.href = newSegments.join('/');
   };
 
   const handleMouseEnter = (key: string) => {
@@ -113,8 +117,8 @@ export default function Navigation() {
                 <div className="space-y-1">
                   {['compareProviders', 'findDelivery', 'findMarketer', 'joinFacebook'].map((item) => {
                     const getHref = () => {
-                      if (item === 'compareProviders') return `/${currentLocale}/compare`;
-                      if (item === 'findDelivery') return `/${currentLocale}/find-provider`;
+                      if (item === 'compareProviders') return `/il/${currentLocale}/compare`;
+                      if (item === 'findDelivery') return `/il/${currentLocale}/find-provider`;
                       return '#';
                     };
                     return (
@@ -281,6 +285,14 @@ export default function Navigation() {
                         <span className="text-sm font-medium">{locale.name}</span>
                       </button>
                     ))}
+                    <div className="border-t border-gray-100 my-1" />
+                    <a
+                      href="/"
+                      className="w-full flex items-center gap-2 px-4 py-2 hover:bg-gray-50 transition-colors text-gray-500"
+                    >
+                      <span className="text-lg">🌐</span>
+                      <span className="text-sm font-medium">Global</span>
+                    </a>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -356,6 +368,15 @@ export default function Navigation() {
                   </AnimatePresence>
                 </div>
               ))}
+
+              {/* Global site link */}
+              <a
+                href="/"
+                className="flex items-center gap-2 px-4 py-3 text-sm text-gray-500 hover:bg-gray-50 rounded-xl"
+              >
+                <span className="text-lg">🌐</span>
+                <span className="font-medium">Global Site</span>
+              </a>
 
               {/* Mobile CTA */}
               <div className="pt-4 border-t border-gray-100">

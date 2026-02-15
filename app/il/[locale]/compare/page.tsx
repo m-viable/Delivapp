@@ -1,6 +1,6 @@
-import Navigation from '@/components/Navigation';
-import ComparisonCalculator from '@/components/ComparisonCalculator';
-import Footer from '@/components/Footer';
+import Navigation from '@/components/il/Navigation';
+import ComparisonCalculator from '@/components/il/ComparisonCalculator';
+import Footer from '@/components/shared/Footer';
 
 export default function ComparePage() {
   return (
