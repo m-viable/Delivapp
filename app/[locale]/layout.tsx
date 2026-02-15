@@ -1,7 +1,19 @@
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getLocale } from 'next-intl/server';
 import { Montserrat, Heebo } from 'next/font/google';
+import type { Metadata } from 'next';
 import './globals.css';
+
+export const metadata: Metadata = {
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: {
+      index: false,
+      follow: false,
+    },
+  },
+};
 
 const montserrat = Montserrat({
   subsets: ['latin'],
