@@ -1,8 +1,38 @@
-import createMiddleware from 'next-intl/middleware';
-import { routing } from './i18n/routing';
+import { NextRequest, NextResponse } from 'next/server';
 
-export default createMiddleware(routing);
+const IL_LOCALES = ['he', 'ru', 'en'];
+const IL_DEFAULT_LOCALE = 'he';
+
+export default function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
+  // Redirect /il to /il/he (default Israeli locale)
+  if (pathname === '/il' || pathname === '/il/') {
+    return NextResponse.redirect(new URL(`/il/${IL_DEFAULT_LOCALE}`, request.url));
+  }
+
+  // Validate IL locale — if someone hits /il/fr, redirect to default
+  if (pathname.startsWith('/il/')) {
+    const segments = pathname.split('/').filter(Boolean); // filter empty segments from double slashes
+    const locale = segments[1]; // ['il', '{locale}', ...]
+    if (locale && !IL_LOCALES.includes(locale)) {
+      const rest = segments.slice(2).join('/');
+      return NextResponse.redirect(
+        new URL(`/il/${IL_DEFAULT_LOCALE}${rest ? '/' + rest : ''}`, request.url)
+      );
+    }
+
+    // Set x-locale header so root layout can read it for <html lang/dir>
+    const response = NextResponse.next();
+    response.headers.set('x-locale', locale || IL_DEFAULT_LOCALE);
+    return response;
+  }
+
+  return NextResponse.next();
+}
 
 export const config = {
-  matcher: ['/', '/(en|he|ru)/:path*']
+  matcher: [
+    '/((?!_next|api|favicon.ico|.*\\.).*)',
+  ],
 };
