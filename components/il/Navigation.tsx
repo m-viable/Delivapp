@@ -256,6 +256,12 @@ export default function Navigation() {
               {t('docs')}
             </a>
             <a
+              href="/developers/api"
+              className="px-4 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded-full transition-colors"
+            >
+              API
+            </a>
+            <a
               href={`/il/${currentLocale}/blog`}
               className="px-4 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded-full transition-colors"
             >
@@ -387,6 +393,14 @@ export default function Navigation() {
                 className="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-xl"
               >
                 {t('docs')}
+              </a>
+
+              {/* API link */}
+              <a
+                href="/developers/api"
+                className="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-xl"
+              >
+                API
               </a>
 
               {/* Blog link */}

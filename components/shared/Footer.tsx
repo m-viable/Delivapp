@@ -42,6 +42,7 @@ export default function Footer({ blogHref = '/blog', docsHref = '/docs' }: { blo
             <h4 className="font-semibold text-white mb-4">{t('resources')}</h4>
             <ul className="space-y-2 text-sm">
               <li><a href={docsHref} className="hover:text-white transition-colors">{t('docs')}</a></li>
+              <li><a href="/developers/api" className="hover:text-white transition-colors">{t('apiDocs')}</a></li>
               <li><a href="#" className="hover:text-white transition-colors">{t('support')}</a></li>
               <li><a href="#" className="hover:text-white transition-colors">{t('privacy')}</a></li>
             </ul>

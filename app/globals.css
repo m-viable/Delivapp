@@ -199,3 +199,30 @@ h1, h2, h3, h4, h5, h6, p, span, a, button, input, textarea, select, label {
 [dir="rtl"] .docs-toc ul li button.text-primary-600 {
   @apply border-r-2 border-primary-500;
 }
+
+/* ========== API Docs ========== */
+
+/* Scroll margin for anchor navigation (offset for fixed nav) */
+.api-docs .api-docs-section {
+  scroll-margin-top: 6rem;
+}
+
+/* Custom scrollbar for sidebar */
+.api-docs-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.api-docs-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.api-docs-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+}
+.api-docs-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Monospace code in API docs */
+.api-docs code {
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace;
+}
