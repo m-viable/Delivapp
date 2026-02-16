@@ -1,0 +1,119 @@
+Courier compensations are a vital part of the workflow for when using a delivery platform. On this document you will find the following information:
+
+# What type of compensations our system offers and how to set them up
+
+There are two types of compensations for your couriers, **Hourly** which will compensate the courier for the amount of time he stays active working and **Per order** which will compensate the courier for every delivery completed. To select any of these options first go to the **Settings** tab on the upper navigation bar.
+
+![](https://res.cloudinary.com/delivapp/image/upload/v1771244652/docs/fd-66041193766-CVw-8RWdKJymuXHPpnRGo_CEg30U5sqGBw.png)
+
+Then, go to the **Users** tab on the left sidebar and click on the editing icon of the courier whose compensation method you wish to modify.
+
+![](https://res.cloudinary.com/delivapp/image/upload/v1771244652/docs/fd-66041193762-s-H8ORMeIBdOxaTBLv91QurHydE99F9knw.png)
+
+In the newly opened window select the payment method (Hourly/Per order).
+
+![](https://res.cloudinary.com/delivapp/image/upload/v1771244652/docs/fd-66041193770-KtKxdTHsfBkyubWtwAsJjQbE_mABeKlRHA.png)
+
+# Courier delivery fees
+
+Along with the Hourly and Per order compensations, the fees for the couriers can be modified depending on the region or distance. To modify these fees go to the settings tab on the upper navigation panel.
+
+![](https://res.cloudinary.com/delivapp/image/upload/v1771244654/docs/fd-66041193767-16iHny5ZeUsrxZOsxPSoxsNUjjioiFBFhw.png)
+
+Then select Courier delivery fees on the left sidebar, the first parameter that you will find is **Delivery Fee Calculation Mode,** there are three options you can choose in this parameter:
+
+**Fixed Region based, Distance based or Mixed mode.**
+
+![](https://res.cloudinary.com/delivapp/image/upload/v1771244654/docs/fd-66041193760-hZ7_I_I-jWdYvPm5P7kdi0ujaevieyGjKA.png)
+
+If you select the **Fixed region based** mode you will be able to edit the following settings:
+
+-   **Delivery fee calculation mode** - Fixed region based (mode selector)
+
+-   **General delivery price** (price for any given delivery)
+
+-   **Fixed delivery price for (region selected)** the price that any delivery will have if it reaches this area
+
+To set a fixed price for any region, click on the **Add** field and choose the relevant region you wish to edit, then click on the **Add** button and hit **Save**.
+
+![](https://res.cloudinary.com/delivapp/image/upload/v1771244654/docs/fd-66041193763-fenfbvOq8B0WjtFb94C6PtCLUCmD99Bszg.png)
+
+The delivery costs will be calculated in the following way:
+
+1.  If the order belongs to a delivery region from the **Exceptional Region Settings** list, the delivery cost will be the cost that we set for this region (in our screenshot the delivery cost for order that belongs to delivery region London Area will be 27)
+
+If the order belongs to a delivery region that doesn’t appear in the **Exceptional Regions Settings** list, the delivery cost will be the **General Delivery Price** (25 in our screen)
+
+If you select the **Distance based** mode you will be able to edit the following settings:
+
+-   **Delivery fee calculation mode** - Distance based (mode selector)
+
+-   **Base rate** (price for base rate distance)
+
+-   **Maximum rate per delivery** (the maximum price per delivery that can be)
+
+-   **Distance in meters for base rate** (distance which will be calculated according to “base rate”, the distance over this value will be calculated according to the value in “rate for extra mile”)
+
+-   **Rate for extra mile** (price for distance over the “Distance in meters for base rate”)
+
+For this mode, the delivery cost is calculated based on the distance between the business and the delivery address:
+
+\- **Base rate** charged for base distance
+
+\- For additional km (above the base distance) the delivery cost increases in (**Rate for extra mile**)
+
+\- The cost will never be higher than (**Maximum rate per delivery**)
+
+In our screenshot, the delivery cost will be 8.5 for the first 2 miles. For any additional mile, the cost will be increased in 1.61 and the delivery cost will not exceed 22.
+
+![](https://res.cloudinary.com/delivapp/image/upload/v1771244654/docs/fd-66041193772-rPlsl-mOj6KJ918rupF9KxJPPowqMAesQQ.png)
+
+If you select the **Mixed mode** you will be able to edit the following settings:
+
+● **Delivery cost calculation mode** - Distance based (mode selector)
+
+● **Base rate** (price for base rate distance)
+
+● **Maximum delivery price** (the maximum price per delivery that can be)
+
+● **Distance in meters for base rate** (distance which will be calculated according to “base rate”, the distance over this value will be calculated according to the value in “rate for extra mile”)
+
+● **Rate for extra KM** (price for distance over the “Distance in meters for base rate”)
+
+And **Exceptional Region Settings** – fixed delivery cost settings per delivery region.
+
+In mixed mode, the delivery cost will be calculated in the following way:
+
+\- If the order belongs to delivery region from **Exceptional Region Settings** list the cost will be as the price for this region (in our sample the delivery cost for order for the London area will be 15)
+
+\- If the order belongs to a region that doesn’t appear in the **Exceptional Region Settings** list, the delivery cost will be calculated based on the distance between the business and delivery address, just as explained above in the “Distance based” section.
+
+In our screenshot, the delivery cost will be 8.5 for the first 2 miles. Per additional mile, the cost will be increased in 1.61. The delivery cost will not exceed 10.5.
+
+![](https://res.cloudinary.com/delivapp/image/upload/v1771244654/docs/fd-66041193765-lz6rWQesc1U1P9AH0WuTw_TOh4qax9NWyg.png)
+
+# How everything is calculated on the report
+
+To see the reports for your courier’s compensations click on the **Shifts** tab on the upper navigation panel and then click on **Filters**.
+
+![](https://res.cloudinary.com/delivapp/image/upload/v1771244655/docs/fd-66041193768-NbAWGDf2hbAgMlltw-xfL0Pv7N2qInMoVg.png)
+
+You can now select the time period and the courier whose information you wish to see.
+
+![](https://res.cloudinary.com/delivapp/image/upload/v1771244655/docs/fd-66041193764-p29h8j4JS7PzVZfHOf75lsSYacD9486fyg.png)
+
+Once you click on Apply, a list of all the courier history displaying the Worker name, start date, start time, end date, end time, and hours will be shown, you can export this information into a more detailed Excel file by clicking on the **Save** button.
+
+![](https://res.cloudinary.com/delivapp/image/upload/v1771244655/docs/fd-66041193771-A0ulSrGoknaq3LSENyPEvwAuOi_Xla7omg.png)
+
+To have a better understanding of how the reports work, please read the document on [Understanding, and working with user shift reports](https://help.delivapp.com/en/support/solutions/articles/66000505829).
+
+# Can drivers see the fees?
+
+Couriers cannot see the fees of the deliveries, only the cash amount of orders (if the order is paid in cash) will be displayed on the **Total income icon** of their app.
+
+![](https://res.cloudinary.com/delivapp/image/upload/v1771244655/docs/fd-66041193759-c2PhUBuDjeM6pyD-tNqUDvV31bDyOMVlLA.png)
+
+Also, you can enable tips for the courier in the consumer application by clicking on the **Driver tip** tab of the side menu of the settings.
+
+![](https://res.cloudinary.com/delivapp/image/upload/v1771244655/docs/fd-66041193769-dWMEpIunymqgmIYCEOvsdk-A-KoVxK-PvA.png)

@@ -97,5 +97,82 @@ export default config({
         }),
       },
     }),
+    docs: collection({
+      label: 'Docs / Knowledge Base',
+      slugField: 'slug',
+      path: 'content/docs/*/',
+      format: { data: 'yaml' },
+      schema: {
+        slug: fields.slug({ name: { label: 'URL Slug' } }),
+
+        // --- Classification ---
+        category: fields.select({
+          label: 'Category',
+          options: [
+            { label: 'Getting Started', value: 'getting-started' },
+            { label: 'Orders & Delivery', value: 'orders-delivery' },
+            { label: 'Online Ordering', value: 'online-ordering' },
+            { label: 'Marketing & Loyalty', value: 'marketing-loyalty' },
+            { label: 'Payments & Pricing', value: 'payments-pricing' },
+            { label: 'Integrations', value: 'integrations' },
+            { label: 'Customers & Support', value: 'customers-support' },
+            { label: 'For Merchants', value: 'merchants' },
+            { label: 'Product Updates', value: 'product-updates' },
+          ],
+          defaultValue: 'getting-started',
+        }),
+        subcategory: fields.text({
+          label: 'Subcategory',
+          description: 'Free-form grouping within a category (shown in sidebar)',
+        }),
+        sortOrder: fields.integer({
+          label: 'Sort Order',
+          defaultValue: 0,
+          description: 'Controls display order within category (lower = first)',
+        }),
+        draft: fields.checkbox({
+          label: 'Draft',
+          defaultValue: false,
+          description: 'Draft articles are hidden from the live site',
+        }),
+
+        // --- Metadata ---
+        tags: fields.array(fields.text({ label: 'Tag' }), {
+          label: 'Tags',
+          itemLabel: (props) => props.value,
+          description: 'Include audience tags (admin, merchant, operator, dispatcher) for filtering',
+        }),
+        lastUpdated: fields.date({ label: 'Last Updated' }),
+        relatedSlugs: fields.array(fields.text({ label: 'Slug' }), {
+          label: 'Related Articles',
+          itemLabel: (props) => props.value,
+          description: 'Slugs of related docs for cross-linking',
+        }),
+
+        // --- Locale-specific titles (3 languages, no global_en) ---
+        title_he: fields.text({ label: 'Title (Hebrew)' }),
+        title_en: fields.text({ label: 'Title (English)' }),
+        title_ru: fields.text({ label: 'Title (Russian)' }),
+
+        // --- Locale-specific descriptions ---
+        description_he: fields.text({ label: 'Description (Hebrew)', multiline: true }),
+        description_en: fields.text({ label: 'Description (English)', multiline: true }),
+        description_ru: fields.text({ label: 'Description (Russian)', multiline: true }),
+
+        // --- 3 content document fields ---
+        content_he: fields.markdoc({
+          label: 'Content (Hebrew)',
+          extension: 'mdoc',
+        }),
+        content_en: fields.markdoc({
+          label: 'Content (English)',
+          extension: 'mdoc',
+        }),
+        content_ru: fields.markdoc({
+          label: 'Content (Russian)',
+          extension: 'mdoc',
+        }),
+      },
+    }),
   },
 });
