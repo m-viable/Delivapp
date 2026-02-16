@@ -255,6 +255,12 @@ export default function Navigation() {
             >
               {t('docs')}
             </a>
+            <a
+              href={`/il/${currentLocale}/blog`}
+              className="px-4 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded-full transition-colors"
+            >
+              {t('blog')}
+            </a>
           </div>
 
           {/* Right side - Language + CTA */}
@@ -381,6 +387,14 @@ export default function Navigation() {
                 className="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-xl"
               >
                 {t('docs')}
+              </a>
+
+              {/* Blog link */}
+              <a
+                href={`/il/${currentLocale}/blog`}
+                className="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-xl"
+              >
+                {t('blog')}
               </a>
 
               {/* Global site link */}

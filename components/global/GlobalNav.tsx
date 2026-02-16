@@ -41,6 +41,9 @@ export default function GlobalNav() {
             <a href="/docs" className="text-dark-300 hover:text-white transition-colors text-sm font-medium">
               Docs
             </a>
+            <a href="/blog" className="text-dark-300 hover:text-white transition-colors text-sm font-medium">
+              Blog
+            </a>
             <a href="#contact" className="text-dark-300 hover:text-white transition-colors text-sm font-medium">
               Contact
             </a>
@@ -126,6 +129,9 @@ export default function GlobalNav() {
               </a>
               <a href="/docs" className="text-dark-300 hover:text-white transition-colors text-sm font-medium px-3 py-2">
                 Docs
+              </a>
+              <a href="/blog" className="text-dark-300 hover:text-white transition-colors text-sm font-medium px-3 py-2">
+                Blog
               </a>
               <a href="#contact" className="text-dark-300 hover:text-white transition-colors text-sm font-medium px-3 py-2">
                 Contact
