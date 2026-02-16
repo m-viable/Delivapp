@@ -35,13 +35,14 @@ export default function DocsTagFilter({
   if (sortedTags.length === 0) return null;
 
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by tags">
       {sortedTags.map((tag) => {
         const isSelected = selectedTags.includes(tag);
         return (
           <button
             key={tag}
             onClick={() => toggleTag(tag)}
+            aria-pressed={isSelected}
             className={`text-xs font-medium px-3 py-1.5 rounded-full transition-colors ${
               isSelected
                 ? 'bg-primary-600 text-white'

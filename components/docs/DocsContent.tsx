@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Component, type ErrorInfo, type ReactNode } from 'react';
 import Markdoc, { type Node, type RenderableTreeNode } from '@markdoc/markdoc';
 
 export interface TocHeading {
@@ -147,7 +147,39 @@ export function extractTextContent(content: unknown): string {
   return getNodeText(node);
 }
 
-export default function DocsContent({ content }: DocsContentProps) {
+/** Error boundary that catches Markdoc rendering errors */
+class DocsContentErrorBoundary extends Component<
+  { children: ReactNode },
+  { hasError: boolean }
+> {
+  constructor(props: { children: ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error('[DocsContent] Rendering error:', error, info);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="docs-content p-6 bg-cream-50 rounded-xl text-center">
+          <p className="text-dark-500 text-sm">
+            This article could not be rendered. Please try refreshing the page.
+          </p>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+function DocsContentInner({ content }: DocsContentProps) {
   if (!content || typeof content !== 'object') return null;
 
   const contentObj = content as Record<string, unknown>;
@@ -165,4 +197,12 @@ export default function DocsContent({ content }: DocsContentProps) {
   const rendered = Markdoc.renderers.react(withIds, React);
 
   return <div className="docs-content">{rendered}</div>;
+}
+
+export default function DocsContent({ content }: DocsContentProps) {
+  return (
+    <DocsContentErrorBoundary>
+      <DocsContentInner content={content} />
+    </DocsContentErrorBoundary>
+  );
 }

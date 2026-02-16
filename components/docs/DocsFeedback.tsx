@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 interface DocsFeedbackProps {
   slug: string;
@@ -9,9 +9,20 @@ interface DocsFeedbackProps {
 export default function DocsFeedback({ slug }: DocsFeedbackProps) {
   const [feedback, setFeedback] = useState<'up' | 'down' | null>(null);
 
+  // Load previously saved feedback after mount to avoid hydration mismatch
+  useEffect(() => {
+    try {
+      const stored = JSON.parse(localStorage.getItem('docs-feedback') || '{}');
+      if (stored[slug] === 'up' || stored[slug] === 'down') {
+        setFeedback(stored[slug]);
+      }
+    } catch {
+      // Silently fail if localStorage is unavailable
+    }
+  }, [slug]);
+
   const handleFeedback = (value: 'up' | 'down') => {
     setFeedback(value);
-    // Store in localStorage for persistence
     try {
       const stored = JSON.parse(localStorage.getItem('docs-feedback') || '{}');
       stored[slug] = value;

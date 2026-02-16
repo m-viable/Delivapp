@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { createReader } from '@keystatic/core/reader';
 import keystaticConfig from '../keystatic.config';
 
@@ -103,8 +104,9 @@ export interface DocsSearchEntry {
 /**
  * Get all non-draft docs that have a title in the requested locale,
  * sorted by sortOrder (ascending).
+ * Wrapped with React cache() to deduplicate calls within a single render pass.
  */
-export async function getAllDocs(locale: DocsLocale): Promise<DocArticle[]> {
+export const getAllDocs = cache(async function getAllDocs(locale: DocsLocale): Promise<DocArticle[]> {
   const slugs = await reader.collections.docs.list();
 
   const docs = await Promise.all(
@@ -140,13 +142,14 @@ export async function getAllDocs(locale: DocsLocale): Promise<DocArticle[]> {
   return docs
     .filter((d): d is DocArticle => d !== null)
     .sort((a, b) => a.sortOrder - b.sortOrder);
-}
+});
 
 /**
  * Get all docs grouped by category, maintaining category display order.
  * Only returns categories that have at least one article.
+ * Wrapped with React cache() to deduplicate calls within a single render pass.
  */
-export async function getDocsByCategory(
+export const getDocsByCategory = cache(async function getDocsByCategory(
   locale: DocsLocale
 ): Promise<DocCategory[]> {
   const allDocs = await getAllDocs(locale);
@@ -169,7 +172,7 @@ export async function getDocsByCategory(
       };
     }
   );
-}
+});
 
 /**
  * Get a single doc article with full Markdoc content.
@@ -218,8 +221,9 @@ export async function getAllDocSlugs(): Promise<string[]> {
 
 /**
  * Get a lightweight search index for client-side filtering.
+ * Wrapped with React cache() to deduplicate calls within a single render pass.
  */
-export async function getDocsSearchIndex(
+export const getDocsSearchIndex = cache(async function getDocsSearchIndex(
   locale: DocsLocale
 ): Promise<DocsSearchEntry[]> {
   const allDocs = await getAllDocs(locale);
@@ -232,7 +236,7 @@ export async function getDocsSearchIndex(
     category: doc.category,
     categoryLabel: getCategoryMetaForLocale(doc.category, locale).label,
   }));
-}
+});
 
 /**
  * Get category metadata by slug and locale.

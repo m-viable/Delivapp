@@ -86,11 +86,12 @@ export default function DocsToc({
   );
 
   const headingList = (
-    <ul className="space-y-1">
+    <ul className="space-y-1" role="list">
       {headings.map((heading) => (
         <li key={heading.id}>
           <button
             onClick={() => handleClick(heading.id)}
+            aria-current={activeId === heading.id ? 'true' : undefined}
             className={`
               block w-full text-left text-sm py-1 transition-colors duration-150
               ${heading.level === 1 ? 'font-semibold' : ''}
@@ -114,7 +115,7 @@ export default function DocsToc({
     <div>
       {/* ── Desktop: full ToC with back links ── */}
       <div className="hidden lg:block">
-        <nav className="docs-toc">
+        <nav className="docs-toc" aria-label="Table of contents">
           {backLinks}
           <p className="text-xs font-semibold text-dark-400 uppercase tracking-wider mb-3">
             On this page
@@ -128,6 +129,8 @@ export default function DocsToc({
         {backLinks}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
+          aria-expanded={mobileOpen}
+          aria-label="Toggle table of contents"
           className="flex items-center justify-between w-full px-4 py-2.5 bg-cream-50 rounded-lg text-sm font-medium text-dark-700 hover:bg-cream-100 transition-colors"
         >
           <span>On this page</span>

@@ -24,7 +24,12 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const doc = await getDoc(slug, 'en');
-  if (!doc) return {};
+  if (!doc) {
+    return {
+      title: 'Article Not Found - DelivApp Docs',
+      robots: { index: false, follow: false },
+    };
+  }
   return {
     title: `${doc.title} - DelivApp Docs`,
     description: doc.description,
