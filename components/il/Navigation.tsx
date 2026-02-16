@@ -249,6 +249,12 @@ export default function Navigation() {
                 </AnimatePresence>
               </div>
             ))}
+            <a
+              href={`/il/${currentLocale}/docs`}
+              className="px-4 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded-full transition-colors"
+            >
+              {t('docs')}
+            </a>
           </div>
 
           {/* Right side - Language + CTA */}
@@ -368,6 +374,14 @@ export default function Navigation() {
                   </AnimatePresence>
                 </div>
               ))}
+
+              {/* Docs link */}
+              <a
+                href={`/il/${currentLocale}/docs`}
+                className="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-xl"
+              >
+                {t('docs')}
+              </a>
 
               {/* Global site link */}
               <a

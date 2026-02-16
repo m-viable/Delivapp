@@ -38,6 +38,9 @@ export default function GlobalNav() {
             <a href="#features" className="text-dark-300 hover:text-white transition-colors text-sm font-medium">
               Features
             </a>
+            <a href="/docs" className="text-dark-300 hover:text-white transition-colors text-sm font-medium">
+              Docs
+            </a>
             <a href="#contact" className="text-dark-300 hover:text-white transition-colors text-sm font-medium">
               Contact
             </a>
@@ -120,6 +123,9 @@ export default function GlobalNav() {
             <div className="flex flex-col gap-1">
               <a href="#features" className="text-dark-300 hover:text-white transition-colors text-sm font-medium px-3 py-2">
                 Features
+              </a>
+              <a href="/docs" className="text-dark-300 hover:text-white transition-colors text-sm font-medium px-3 py-2">
+                Docs
               </a>
               <a href="#contact" className="text-dark-300 hover:text-white transition-colors text-sm font-medium px-3 py-2">
                 Contact
