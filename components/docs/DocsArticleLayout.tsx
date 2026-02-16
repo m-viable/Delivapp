@@ -3,6 +3,7 @@ import type { DocArticle, DocCategory, DocsSearchEntry } from '@/lib/docs';
 import type { TocHeading } from './DocsContent';
 import { extractTextContent } from './DocsContent';
 import DocsContent from './DocsContent';
+import DocsContentErrorBoundary from './DocsContentErrorBoundary';
 import DocsSearch from './DocsSearch';
 import DocsToc from './DocsToc';
 import DocsFeedback from './DocsFeedback';
@@ -139,7 +140,9 @@ export default function DocsArticleLayout({
 
             {/* Content */}
             {article.content != null && (
-              <DocsContent content={article.content} />
+              <DocsContentErrorBoundary>
+                <DocsContent content={article.content} />
+              </DocsContentErrorBoundary>
             )}
 
             {/* Feedback */}
