@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { ApiSection } from '@/lib/api-docs-data';
 
 interface NavItem {
@@ -38,7 +38,17 @@ const CloseIcon = () => (
 export default function ApiDocsSidebar({ sections }: { sections: ApiSection[] }) {
   const [activeId, setActiveId] = useState('getting-started');
   const [mobileOpen, setMobileOpen] = useState(false);
-  const nav = buildNav(sections);
+  const nav = useMemo(() => buildNav(sections), [sections]);
+
+  // Close drawer on ESC key
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    document.addEventListener('keydown', handleKey);
+    return () => document.removeEventListener('keydown', handleKey);
+  }, [mobileOpen]);
 
   // Scroll-spy: watch which section is in the viewport
   useEffect(() => {

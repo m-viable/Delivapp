@@ -1,6 +1,8 @@
 import Link from 'next/link';
+import { API_DOCS_DATA } from '@/lib/api-docs-data';
 
 export default function ApiDocsCta() {
+  const supportEmail = API_DOCS_DATA.supportEmail;
   return (
     <section id="get-api-access" className="api-docs-section">
       <div className="relative rounded-2xl border border-dark-800 overflow-hidden">
@@ -33,7 +35,7 @@ export default function ApiDocsCta() {
               Get API Access
             </Link>
             <a
-              href="mailto:dev@delivapp.com"
+              href={`mailto:${supportEmail}`}
               className="inline-flex items-center gap-2 px-6 py-3 text-dark-300 hover:text-white border border-dark-700 hover:border-dark-600 rounded-xl transition-colors text-sm"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

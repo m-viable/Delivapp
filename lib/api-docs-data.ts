@@ -56,6 +56,7 @@ export interface ApiDocsData {
   version: string;
   lastUpdated: string;
   baseUrl: string;
+  supportEmail: string;
   auth: {
     description: string;
     headers: ApiHeader[];
@@ -69,6 +70,7 @@ export const API_DOCS_DATA: ApiDocsData = {
   version: '1.0',
   lastUpdated: '2025-01-01',
   baseUrl: 'https://api.delivapp.com/data/api',
+  supportEmail: 'dev@delivapp.com',
   auth: {
     description:
       'All API requests must include the following headers for authentication and content negotiation.',
