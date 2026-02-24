@@ -1,8 +1,17 @@
+// 'use client' is required because the project uses NextIntlClientProvider
+// without an i18n/request.ts config, so getTranslations (server-side) is
+// unavailable. To convert to a server component, add next-intl request config.
 'use client';
 
 import { useTranslations } from 'next-intl';
 
-export default function Footer({ blogHref = '/blog', docsHref = '/docs' }: { blogHref?: string; docsHref?: string }) {
+interface FooterProps {
+  blogHref?: string;
+  docsHref?: string;
+  apiDocsHref?: string;
+}
+
+export default function Footer({ blogHref = '/blog', docsHref = '/docs', apiDocsHref = '/developers/api' }: FooterProps) {
   const t = useTranslations('footer');
 
   return (
@@ -32,7 +41,7 @@ export default function Footer({ blogHref = '/blog', docsHref = '/docs' }: { blo
             <h4 className="font-semibold text-white mb-4">{t('resources')}</h4>
             <ul className="space-y-2 text-sm">
               <li><a href={docsHref} className="hover:text-white transition-colors">{t('docs')}</a></li>
-              <li><a href="/developers/api" className="hover:text-white transition-colors">{t('apiDocs')}</a></li>
+              <li><a href={apiDocsHref} className="hover:text-white transition-colors">{t('apiDocs')}</a></li>
               <li><a href={blogHref} className="hover:text-white transition-colors">{t('blog')}</a></li>
               <li><a href="#" className="hover:text-white transition-colors">{t('support')}</a></li>
             </ul>

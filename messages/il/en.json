@@ -16,14 +16,7 @@
       "onlineOrdering": "Online Ordering",
       "kiosk": "Self-Service Kiosk",
       "ordersAggregation": "Orders Aggregation",
-      "multiFleet": "Multi-Fleet Access",
-      "resources": "Resources",
-      "compareProviders": "Compare vs Miley",
-      "findDelivery": "Find a delivery provider",
-      "findMarketer": "Find a marketer",
-      "joinFacebook": "Join our Facebook community",
-      "knowledgeBase": "Knowledge Base",
-      "apiDocs": "API Documentation"
+      "multiFleet": "Multi-Fleet Access"
     },
     "deliveryDropdown": {
       "platform": "Fleet Management Platform",

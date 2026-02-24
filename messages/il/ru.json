@@ -16,14 +16,7 @@
       "onlineOrdering": "Онлайн-заказы",
       "kiosk": "Киоск самообслуживания",
       "ordersAggregation": "Агрегация заказов",
-      "multiFleet": "Доступ к нескольким флотам",
-      "resources": "Ресурсы",
-      "compareProviders": "Сравнение с Miley",
-      "findDelivery": "Найти службу доставки",
-      "findMarketer": "Найти маркетолога",
-      "joinFacebook": "Присоединиться к сообществу Facebook",
-      "knowledgeBase": "База знаний",
-      "apiDocs": "Документация API"
+      "multiFleet": "Доступ к нескольким флотам"
     },
     "deliveryDropdown": {
       "platform": "Платформа управления флотом",

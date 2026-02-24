@@ -16,14 +16,7 @@
       "onlineOrdering": "הזמנות אונליין",
       "kiosk": "קיוסק שירות עצמי",
       "ordersAggregation": "איחוד הזמנות",
-      "multiFleet": "גישה לריבוי ציים",
-      "resources": "משאבים",
-      "compareProviders": "השוואה מול Miley",
-      "findDelivery": "מצא ספק משלוחים",
-      "findMarketer": "מצא איש שיווק",
-      "joinFacebook": "הצטרף לקהילת הפייסבוק שלנו",
-      "knowledgeBase": "מרכז הידע",
-      "apiDocs": "תיעוד API"
+      "multiFleet": "גישה לריבוי ציים"
     },
     "deliveryDropdown": {
       "platform": "פלטפורמת ניהול צי",

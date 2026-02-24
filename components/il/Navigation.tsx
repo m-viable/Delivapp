@@ -43,8 +43,7 @@ export default function Navigation() {
     // Replace the locale segment (index 2) in /il/{locale}/...
     const newSegments = [...segments];
     newSegments[2] = locale;
-    // Hard navigation to re-run server component and load new messages
-    window.location.href = newSegments.join('/');
+    router.push(newSegments.join('/'));
   };
 
   const handleMouseEnter = (key: string) => {
@@ -195,6 +194,7 @@ export default function Navigation() {
                 </h3>
                 <div className="space-y-1">
                   {['compareProviders', 'findDelivery', 'findMarketer', 'joinFacebook'].map((item) => {
+                    const isExternal = item === 'joinFacebook';
                     const getHref = () => {
                       if (item === 'compareProviders') return `/il/${currentLocale}/compare`;
                       if (item === 'findDelivery') return `/il/${currentLocale}/find-provider`;
@@ -204,6 +204,7 @@ export default function Navigation() {
                       <a
                         key={item}
                         href={getHref()}
+                        {...(isExternal && { target: '_blank', rel: 'noopener noreferrer' })}
                         className="block px-3 py-2 text-sm text-gray-700 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-colors"
                       >
                         {t(`resourcesDropdown.${item}`)}
@@ -311,11 +312,12 @@ export default function Navigation() {
                       <button
                         key={locale.code}
                         onClick={() => switchLocale(locale.code)}
+                        aria-label={`Switch to ${locale.name}`}
                         className={`w-full flex items-center gap-2 px-4 py-2 hover:bg-gray-50 transition-colors ${
                           currentLocale === locale.code ? 'bg-primary-50 text-primary-600' : 'text-gray-700'
                         }`}
                       >
-                        <span className="text-lg">{locale.flag}</span>
+                        <span className="text-lg" aria-hidden="true">{locale.flag}</span>
                         <span className="text-sm font-medium">{locale.name}</span>
                       </button>
                     ))}

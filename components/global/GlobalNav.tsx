@@ -72,8 +72,12 @@ export default function GlobalNav() {
               ref={resourcesRef}
               onMouseEnter={handleResourcesEnter}
               onMouseLeave={handleResourcesLeave}
+              onFocus={handleResourcesEnter}
+              onBlur={handleResourcesLeave}
             >
               <button
+                aria-expanded={resourcesOpen}
+                aria-haspopup="true"
                 className={`flex items-center gap-1.5 text-sm font-medium transition-colors ${
                   resourcesOpen ? 'text-white' : 'text-dark-300 hover:text-white'
                 }`}
@@ -90,15 +94,17 @@ export default function GlobalNav() {
               </button>
 
               {resourcesOpen && (
-                <div className="absolute right-0 mt-3 w-48 bg-dark-900 border border-dark-700 rounded-xl shadow-xl overflow-hidden">
+                <div className="absolute right-0 mt-3 w-48 bg-dark-900 border border-dark-700 rounded-xl shadow-xl overflow-hidden" role="menu">
+                  {/* Paths are not locale-prefixed because the global site
+                      serves a single locale (English) via app/(global). */}
                   <div className="py-2">
-                    <a href="/docs" className="block px-4 py-2.5 text-sm text-dark-300 hover:text-white hover:bg-dark-800 transition-colors">
+                    <a href="/docs" role="menuitem" className="block px-4 py-2.5 text-sm text-dark-300 hover:text-white hover:bg-dark-800 transition-colors">
                       Knowledge Base
                     </a>
-                    <a href="/developers/api" className="block px-4 py-2.5 text-sm text-dark-300 hover:text-white hover:bg-dark-800 transition-colors">
+                    <a href="/developers/api" role="menuitem" className="block px-4 py-2.5 text-sm text-dark-300 hover:text-white hover:bg-dark-800 transition-colors">
                       API Documentation
                     </a>
-                    <a href="/blog" className="block px-4 py-2.5 text-sm text-dark-300 hover:text-white hover:bg-dark-800 transition-colors">
+                    <a href="/blog" role="menuitem" className="block px-4 py-2.5 text-sm text-dark-300 hover:text-white hover:bg-dark-800 transition-colors">
                       Blog
                     </a>
                   </div>
