@@ -1,8 +1,8 @@
 import { NextIntlClientProvider } from 'next-intl';
 
 export const metadata = {
-  title: 'DelivApp - Delivery Management Platform',
-  description: 'The complete delivery management platform for restaurants and delivery companies.',
+  title: 'DelivApp - White-Label Delivery Infrastructure for Tech Partners',
+  description: 'White-label ordering, delivery management, and fleet integration for POS providers, marketplaces, and tech platforms. Power your product with proven delivery infrastructure.',
 };
 
 export default async function GlobalLayout({
