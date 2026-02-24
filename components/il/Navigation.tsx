@@ -21,6 +21,7 @@ const navItems: NavItem[] = [
   { key: 'delivery', hasDropdown: true },
   { key: 'partners', hasDropdown: false },
   { key: 'drivers', hasDropdown: true },
+  { key: 'resources', hasDropdown: true },
 ];
 
 export default function Navigation() {
@@ -42,8 +43,7 @@ export default function Navigation() {
     // Replace the locale segment (index 2) in /il/{locale}/...
     const newSegments = [...segments];
     newSegments[2] = locale;
-    // Hard navigation to re-run server component and load new messages
-    window.location.href = newSegments.join('/');
+    router.push(newSegments.join('/'));
   };
 
   const handleMouseEnter = (key: string) => {
@@ -71,8 +71,8 @@ export default function Navigation() {
     switch (dropdownKey) {
       case 'restaurants':
         return (
-          <div className="w-[700px]" dir={isRTL ? 'rtl' : 'ltr'}>
-            <div className="grid grid-cols-3 gap-8 p-8">
+          <div className="w-[480px]" dir={isRTL ? 'rtl' : 'ltr'}>
+            <div className="grid grid-cols-2 gap-8 p-8">
               {/* Business Types */}
               <div>
                 <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">
@@ -106,31 +106,6 @@ export default function Navigation() {
                       {t(`restaurantsDropdown.${item}`)}
                     </a>
                   ))}
-                </div>
-              </div>
-
-              {/* Resources */}
-              <div>
-                <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">
-                  {t('restaurantsDropdown.resources')}
-                </h3>
-                <div className="space-y-1">
-                  {['compareProviders', 'findDelivery', 'findMarketer', 'joinFacebook'].map((item) => {
-                    const getHref = () => {
-                      if (item === 'compareProviders') return `/il/${currentLocale}/compare`;
-                      if (item === 'findDelivery') return `/il/${currentLocale}/find-provider`;
-                      return '#';
-                    };
-                    return (
-                      <a
-                        key={item}
-                        href={getHref()}
-                        className="block px-3 py-2 text-sm text-gray-700 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-colors"
-                      >
-                        {t(`restaurantsDropdown.${item}`)}
-                      </a>
-                    );
-                  })}
                 </div>
               </div>
             </div>
@@ -178,6 +153,66 @@ export default function Navigation() {
                   </span>
                 </div>
               </a>
+            </div>
+          </div>
+        );
+
+      case 'resources':
+        return (
+          <div className="w-[480px]" dir={isRTL ? 'rtl' : 'ltr'}>
+            <div className="grid grid-cols-2 gap-8 p-8">
+              {/* Documentation */}
+              <div>
+                <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">
+                  {t('resourcesDropdown.documentation')}
+                </h3>
+                <div className="space-y-1">
+                  {['knowledgeBase', 'apiDocs', 'blog'].map((item) => {
+                    const getHref = () => {
+                      if (item === 'knowledgeBase') return `/il/${currentLocale}/docs`;
+                      if (item === 'apiDocs') return `/developers/api`;
+                      if (item === 'blog') return `/il/${currentLocale}/blog`;
+                      return '#';
+                    };
+                    return (
+                      <a
+                        key={item}
+                        href={getHref()}
+                        className="block px-3 py-2 text-sm text-gray-700 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-colors"
+                      >
+                        {t(`resourcesDropdown.${item}`)}
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Tools */}
+              <div>
+                <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">
+                  {t('resourcesDropdown.tools')}
+                </h3>
+                <div className="space-y-1">
+                  {['compareProviders', 'findDelivery', 'findMarketer', 'joinFacebook'].map((item) => {
+                    const isExternal = item === 'joinFacebook';
+                    const getHref = () => {
+                      if (item === 'compareProviders') return `/il/${currentLocale}/compare`;
+                      if (item === 'findDelivery') return `/il/${currentLocale}/find-provider`;
+                      return '#';
+                    };
+                    return (
+                      <a
+                        key={item}
+                        href={getHref()}
+                        {...(isExternal && { target: '_blank', rel: 'noopener noreferrer' })}
+                        className="block px-3 py-2 text-sm text-gray-700 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-colors"
+                      >
+                        {t(`resourcesDropdown.${item}`)}
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
         );
@@ -249,24 +284,6 @@ export default function Navigation() {
                 </AnimatePresence>
               </div>
             ))}
-            <a
-              href={`/il/${currentLocale}/docs`}
-              className="px-4 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded-full transition-colors"
-            >
-              {t('docs')}
-            </a>
-            <a
-              href="/developers/api"
-              className="px-4 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded-full transition-colors"
-            >
-              API
-            </a>
-            <a
-              href={`/il/${currentLocale}/blog`}
-              className="px-4 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded-full transition-colors"
-            >
-              {t('blog')}
-            </a>
           </div>
 
           {/* Right side - Language + CTA */}
@@ -295,11 +312,12 @@ export default function Navigation() {
                       <button
                         key={locale.code}
                         onClick={() => switchLocale(locale.code)}
+                        aria-label={`Switch to ${locale.name}`}
                         className={`w-full flex items-center gap-2 px-4 py-2 hover:bg-gray-50 transition-colors ${
                           currentLocale === locale.code ? 'bg-primary-50 text-primary-600' : 'text-gray-700'
                         }`}
                       >
-                        <span className="text-lg">{locale.flag}</span>
+                        <span className="text-lg" aria-hidden="true">{locale.flag}</span>
                         <span className="text-sm font-medium">{locale.name}</span>
                       </button>
                     ))}
@@ -386,30 +404,6 @@ export default function Navigation() {
                   </AnimatePresence>
                 </div>
               ))}
-
-              {/* Docs link */}
-              <a
-                href={`/il/${currentLocale}/docs`}
-                className="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-xl"
-              >
-                {t('docs')}
-              </a>
-
-              {/* API link */}
-              <a
-                href="/developers/api"
-                className="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-xl"
-              >
-                API
-              </a>
-
-              {/* Blog link */}
-              <a
-                href={`/il/${currentLocale}/blog`}
-                className="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-xl"
-              >
-                {t('blog')}
-              </a>
 
               {/* Global site link */}
               <a

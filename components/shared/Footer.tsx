@@ -1,14 +1,23 @@
+// 'use client' is required because the project uses NextIntlClientProvider
+// without an i18n/request.ts config, so getTranslations (server-side) is
+// unavailable. To convert to a server component, add next-intl request config.
 'use client';
 
 import { useTranslations } from 'next-intl';
 
-export default function Footer({ blogHref = '/blog', docsHref = '/docs' }: { blogHref?: string; docsHref?: string }) {
+interface FooterProps {
+  blogHref?: string;
+  docsHref?: string;
+  apiDocsHref?: string;
+}
+
+export default function Footer({ blogHref = '/blog', docsHref = '/docs', apiDocsHref = '/developers/api' }: FooterProps) {
   const t = useTranslations('footer');
 
   return (
     <footer id="contact" className="bg-gray-900 text-gray-300 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-4 gap-8 mb-8 text-start">
+        <div className="grid md:grid-cols-5 gap-8 mb-8 text-start">
           {/* Brand */}
           <div>
             <h3 className="text-2xl font-bold text-white mb-4">DelivApp</h3>
@@ -27,24 +36,33 @@ export default function Footer({ blogHref = '/blog', docsHref = '/docs' }: { blo
             </ul>
           </div>
 
+          {/* Resources */}
+          <div>
+            <h4 className="font-semibold text-white mb-4">{t('resources')}</h4>
+            <ul className="space-y-2 text-sm">
+              <li><a href={docsHref} className="hover:text-white transition-colors">{t('docs')}</a></li>
+              <li><a href={apiDocsHref} className="hover:text-white transition-colors">{t('apiDocs')}</a></li>
+              <li><a href={blogHref} className="hover:text-white transition-colors">{t('blog')}</a></li>
+              <li><a href="#" className="hover:text-white transition-colors">{t('support')}</a></li>
+            </ul>
+          </div>
+
           {/* Company */}
           <div>
             <h4 className="font-semibold text-white mb-4">{t('company')}</h4>
             <ul className="space-y-2 text-sm">
               <li><a href="#" className="hover:text-white transition-colors">{t('about')}</a></li>
               <li><a href="#" className="hover:text-white transition-colors">{t('careers')}</a></li>
-              <li><a href={blogHref} className="hover:text-white transition-colors">{t('blog')}</a></li>
+              <li><a href="#contact-form" className="hover:text-white transition-colors">{t('contact')}</a></li>
             </ul>
           </div>
 
-          {/* Resources */}
+          {/* Legal */}
           <div>
-            <h4 className="font-semibold text-white mb-4">{t('resources')}</h4>
+            <h4 className="font-semibold text-white mb-4">{t('legal')}</h4>
             <ul className="space-y-2 text-sm">
-              <li><a href={docsHref} className="hover:text-white transition-colors">{t('docs')}</a></li>
-              <li><a href="/developers/api" className="hover:text-white transition-colors">{t('apiDocs')}</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">{t('support')}</a></li>
               <li><a href="#" className="hover:text-white transition-colors">{t('privacy')}</a></li>
+              <li><a href="#" className="hover:text-white transition-colors">{t('terms')}</a></li>
             </ul>
           </div>
         </div>

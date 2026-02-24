@@ -11,7 +11,10 @@ const GlobeIcon = () => (
 export default function GlobalNav() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [regionOpen, setRegionOpen] = useState(false);
+  const [resourcesOpen, setResourcesOpen] = useState(false);
   const regionRef = useRef<HTMLDivElement>(null);
+  const resourcesRef = useRef<HTMLDivElement>(null);
+  const resourcesTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -23,6 +26,27 @@ export default function GlobalNav() {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  useEffect(() => {
+    return () => {
+      if (resourcesTimeoutRef.current) {
+        clearTimeout(resourcesTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  const handleResourcesEnter = () => {
+    if (resourcesTimeoutRef.current) {
+      clearTimeout(resourcesTimeoutRef.current);
+    }
+    setResourcesOpen(true);
+  };
+
+  const handleResourcesLeave = () => {
+    resourcesTimeoutRef.current = setTimeout(() => {
+      setResourcesOpen(false);
+    }, 150);
+  };
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-dark-950/90 backdrop-blur-md border-b border-dark-800">
@@ -38,18 +62,55 @@ export default function GlobalNav() {
             <a href="#features" className="text-dark-300 hover:text-white transition-colors text-sm font-medium">
               Features
             </a>
-            <a href="/docs" className="text-dark-300 hover:text-white transition-colors text-sm font-medium">
-              Docs
-            </a>
-            <a href="/developers/api" className="text-dark-300 hover:text-white transition-colors text-sm font-medium">
-              API
-            </a>
-            <a href="/blog" className="text-dark-300 hover:text-white transition-colors text-sm font-medium">
-              Blog
-            </a>
             <a href="#contact" className="text-dark-300 hover:text-white transition-colors text-sm font-medium">
               Contact
             </a>
+
+            {/* Resources dropdown */}
+            <div
+              className="relative"
+              ref={resourcesRef}
+              onMouseEnter={handleResourcesEnter}
+              onMouseLeave={handleResourcesLeave}
+              onFocus={handleResourcesEnter}
+              onBlur={handleResourcesLeave}
+            >
+              <button
+                aria-expanded={resourcesOpen}
+                aria-haspopup="true"
+                className={`flex items-center gap-1.5 text-sm font-medium transition-colors ${
+                  resourcesOpen ? 'text-white' : 'text-dark-300 hover:text-white'
+                }`}
+              >
+                Resources
+                <svg
+                  className={`w-4 h-4 transition-transform duration-200 ${resourcesOpen ? 'rotate-180' : ''}`}
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+
+              {resourcesOpen && (
+                <div className="absolute right-0 mt-3 w-48 bg-dark-900 border border-dark-700 rounded-xl shadow-xl overflow-hidden" role="menu">
+                  {/* Paths are not locale-prefixed because the global site
+                      serves a single locale (English) via app/(global). */}
+                  <div className="py-2">
+                    <a href="/docs" role="menuitem" className="block px-4 py-2.5 text-sm text-dark-300 hover:text-white hover:bg-dark-800 transition-colors">
+                      Knowledge Base
+                    </a>
+                    <a href="/developers/api" role="menuitem" className="block px-4 py-2.5 text-sm text-dark-300 hover:text-white hover:bg-dark-800 transition-colors">
+                      API Documentation
+                    </a>
+                    <a href="/blog" role="menuitem" className="block px-4 py-2.5 text-sm text-dark-300 hover:text-white hover:bg-dark-800 transition-colors">
+                      Blog
+                    </a>
+                  </div>
+                </div>
+              )}
+            </div>
 
             {/* Region picker */}
             <div className="relative" ref={regionRef}>
@@ -130,20 +191,27 @@ export default function GlobalNav() {
               <a href="#features" className="text-dark-300 hover:text-white transition-colors text-sm font-medium px-3 py-2">
                 Features
               </a>
-              <a href="/docs" className="text-dark-300 hover:text-white transition-colors text-sm font-medium px-3 py-2">
-                Docs
-              </a>
-              <a href="/developers/api" className="text-dark-300 hover:text-white transition-colors text-sm font-medium px-3 py-2">
-                API
-              </a>
-              <a href="/blog" className="text-dark-300 hover:text-white transition-colors text-sm font-medium px-3 py-2">
-                Blog
-              </a>
               <a href="#contact" className="text-dark-300 hover:text-white transition-colors text-sm font-medium px-3 py-2">
                 Contact
               </a>
 
-              {/* Mobile region section */}
+              {/* Resources section */}
+              <div className="mt-3 pt-3 border-t border-dark-800">
+                <span className="text-[10px] uppercase tracking-wider text-dark-500 font-semibold px-3">Resources</span>
+                <div className="mt-2 flex flex-col gap-1">
+                  <a href="/docs" className="text-dark-400 hover:text-white transition-colors text-sm px-3 py-2 rounded-lg mx-1">
+                    Knowledge Base
+                  </a>
+                  <a href="/developers/api" className="text-dark-400 hover:text-white transition-colors text-sm px-3 py-2 rounded-lg mx-1">
+                    API Documentation
+                  </a>
+                  <a href="/blog" className="text-dark-400 hover:text-white transition-colors text-sm px-3 py-2 rounded-lg mx-1">
+                    Blog
+                  </a>
+                </div>
+              </div>
+
+              {/* Region section */}
               <div className="mt-3 pt-3 border-t border-dark-800">
                 <span className="text-[10px] uppercase tracking-wider text-dark-500 font-semibold px-3">Region</span>
                 <div className="mt-2 flex flex-col gap-1">
