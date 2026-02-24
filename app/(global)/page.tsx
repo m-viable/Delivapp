@@ -61,7 +61,7 @@ export default function GlobalHome() {
         imageSrc="/images/global/delivery-management.png"
         imageAlt="Delivery management dashboard showing dispatch map with courier tracking"
         ctaText="Start Free Trial"
-        ctaHref="#trial"
+        ctaHref="#contact"
         ctaStyle="coral"
         imagePosition="left"
         secondaryImage={{

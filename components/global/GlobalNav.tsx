@@ -56,6 +56,27 @@ export default function GlobalNav() {
     timeoutRef.current = setTimeout(() => setter(false), 150);
   };
 
+  const handleToggle = (isOpen: boolean, setter: (v: boolean) => void) => {
+    closeAllDropdowns();
+    setter(!isOpen);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Escape') {
+      closeAllDropdowns();
+      (e.currentTarget as HTMLElement).closest('[data-dropdown]')?.querySelector<HTMLButtonElement>('button')?.focus();
+    }
+  };
+
+  const handleBlur = (setter: (v: boolean) => void, containerRef: React.RefObject<HTMLDivElement | null>) => {
+    // Delay to allow focus to move within the dropdown before closing
+    setTimeout(() => {
+      if (containerRef.current && !containerRef.current.contains(document.activeElement)) {
+        setter(false);
+      }
+    }, 0);
+  };
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-dark-950/90 backdrop-blur-md border-b border-dark-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -71,12 +92,16 @@ export default function GlobalNav() {
             <div
               className="relative"
               ref={productsRef}
+              data-dropdown
               onMouseEnter={() => handleHoverEnter(setProductsOpen, productsTimeoutRef)}
               onMouseLeave={() => handleHoverLeave(setProductsOpen, productsTimeoutRef)}
+              onKeyDown={handleKeyDown}
+              onBlur={() => handleBlur(setProductsOpen, productsRef)}
             >
               <button
                 aria-expanded={productsOpen}
                 aria-haspopup="true"
+                onClick={() => handleToggle(productsOpen, setProductsOpen)}
                 className={`flex items-center gap-1.5 text-sm font-medium transition-colors ${
                   productsOpen ? 'text-white' : 'text-dark-300 hover:text-white'
                 }`}
@@ -114,12 +139,16 @@ export default function GlobalNav() {
             <div
               className="relative"
               ref={solutionsRef}
+              data-dropdown
               onMouseEnter={() => handleHoverEnter(setSolutionsOpen, solutionsTimeoutRef)}
               onMouseLeave={() => handleHoverLeave(setSolutionsOpen, solutionsTimeoutRef)}
+              onKeyDown={handleKeyDown}
+              onBlur={() => handleBlur(setSolutionsOpen, solutionsRef)}
             >
               <button
                 aria-expanded={solutionsOpen}
                 aria-haspopup="true"
+                onClick={() => handleToggle(solutionsOpen, setSolutionsOpen)}
                 className={`flex items-center gap-1.5 text-sm font-medium transition-colors ${
                   solutionsOpen ? 'text-white' : 'text-dark-300 hover:text-white'
                 }`}
@@ -161,12 +190,16 @@ export default function GlobalNav() {
             <div
               className="relative"
               ref={resourcesRef}
+              data-dropdown
               onMouseEnter={() => handleHoverEnter(setResourcesOpen, resourcesTimeoutRef)}
               onMouseLeave={() => handleHoverLeave(setResourcesOpen, resourcesTimeoutRef)}
+              onKeyDown={handleKeyDown}
+              onBlur={() => handleBlur(setResourcesOpen, resourcesRef)}
             >
               <button
                 aria-expanded={resourcesOpen}
                 aria-haspopup="true"
+                onClick={() => handleToggle(resourcesOpen, setResourcesOpen)}
                 className={`flex items-center gap-1.5 text-sm font-medium transition-colors ${
                   resourcesOpen ? 'text-white' : 'text-dark-300 hover:text-white'
                 }`}
