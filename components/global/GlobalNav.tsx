@@ -11,12 +11,17 @@ const GlobeIcon = () => (
 export default function GlobalNav() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [regionOpen, setRegionOpen] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
+  const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
   const regionRef = useRef<HTMLDivElement>(null);
+  const productsRef = useRef<HTMLDivElement>(null);
+  const solutionsRef = useRef<HTMLDivElement>(null);
   const resourcesRef = useRef<HTMLDivElement>(null);
+  const productsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const solutionsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const resourcesTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Close dropdown on outside click
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (regionRef.current && !regionRef.current.contains(event.target as Node)) {
@@ -29,23 +34,26 @@ export default function GlobalNav() {
 
   useEffect(() => {
     return () => {
-      if (resourcesTimeoutRef.current) {
-        clearTimeout(resourcesTimeoutRef.current);
-      }
+      if (productsTimeoutRef.current) clearTimeout(productsTimeoutRef.current);
+      if (solutionsTimeoutRef.current) clearTimeout(solutionsTimeoutRef.current);
+      if (resourcesTimeoutRef.current) clearTimeout(resourcesTimeoutRef.current);
     };
   }, []);
 
-  const handleResourcesEnter = () => {
-    if (resourcesTimeoutRef.current) {
-      clearTimeout(resourcesTimeoutRef.current);
-    }
-    setResourcesOpen(true);
+  const closeAllDropdowns = () => {
+    setProductsOpen(false);
+    setSolutionsOpen(false);
+    setResourcesOpen(false);
   };
 
-  const handleResourcesLeave = () => {
-    resourcesTimeoutRef.current = setTimeout(() => {
-      setResourcesOpen(false);
-    }, 150);
+  const handleHoverEnter = (setter: (v: boolean) => void, timeoutRef: React.RefObject<NodeJS.Timeout | null>) => {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    closeAllDropdowns();
+    setter(true);
+  };
+
+  const handleHoverLeave = (setter: (v: boolean) => void, timeoutRef: React.MutableRefObject<NodeJS.Timeout | null>) => {
+    timeoutRef.current = setTimeout(() => setter(false), 150);
   };
 
   return (
@@ -59,21 +67,102 @@ export default function GlobalNav() {
 
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-8">
-            <a href="#features" className="text-dark-300 hover:text-white transition-colors text-sm font-medium">
-              Features
-            </a>
-            <a href="#contact" className="text-dark-300 hover:text-white transition-colors text-sm font-medium">
-              Contact
-            </a>
+            {/* Products dropdown */}
+            <div
+              className="relative"
+              ref={productsRef}
+              onMouseEnter={() => handleHoverEnter(setProductsOpen, productsTimeoutRef)}
+              onMouseLeave={() => handleHoverLeave(setProductsOpen, productsTimeoutRef)}
+            >
+              <button
+                aria-expanded={productsOpen}
+                aria-haspopup="true"
+                className={`flex items-center gap-1.5 text-sm font-medium transition-colors ${
+                  productsOpen ? 'text-white' : 'text-dark-300 hover:text-white'
+                }`}
+              >
+                Products
+                <svg
+                  className={`w-4 h-4 transition-transform duration-200 ${productsOpen ? 'rotate-180' : ''}`}
+                  fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+
+              {productsOpen && (
+                <div className="absolute left-0 mt-3 w-64 bg-dark-900 border border-dark-700 rounded-xl shadow-xl overflow-hidden" role="menu">
+                  <div className="py-2">
+                    <a href="#online-ordering" role="menuitem" className="block px-4 py-2.5 text-sm text-dark-300 hover:text-white hover:bg-dark-800 transition-colors">
+                      <div className="font-medium text-white">Online Ordering & Loyalty</div>
+                      <div className="text-xs text-dark-400 mt-0.5">White-label ordering for merchants</div>
+                    </a>
+                    <a href="#delivery-management" role="menuitem" className="block px-4 py-2.5 text-sm text-dark-300 hover:text-white hover:bg-dark-800 transition-colors">
+                      <div className="font-medium text-white">Delivery Management</div>
+                      <div className="text-xs text-dark-400 mt-0.5">Dispatch, couriers & tracking</div>
+                    </a>
+                    <a href="#fleet-connect" role="menuitem" className="block px-4 py-2.5 text-sm text-dark-300 hover:text-white hover:bg-dark-800 transition-colors">
+                      <div className="font-medium text-white">Fleet Connect & Bidding</div>
+                      <div className="text-xs text-dark-400 mt-0.5">API for external fleet integration</div>
+                    </a>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Solutions dropdown */}
+            <div
+              className="relative"
+              ref={solutionsRef}
+              onMouseEnter={() => handleHoverEnter(setSolutionsOpen, solutionsTimeoutRef)}
+              onMouseLeave={() => handleHoverLeave(setSolutionsOpen, solutionsTimeoutRef)}
+            >
+              <button
+                aria-expanded={solutionsOpen}
+                aria-haspopup="true"
+                className={`flex items-center gap-1.5 text-sm font-medium transition-colors ${
+                  solutionsOpen ? 'text-white' : 'text-dark-300 hover:text-white'
+                }`}
+              >
+                Solutions
+                <svg
+                  className={`w-4 h-4 transition-transform duration-200 ${solutionsOpen ? 'rotate-180' : ''}`}
+                  fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+
+              {solutionsOpen && (
+                <div className="absolute left-0 mt-3 w-64 bg-dark-900 border border-dark-700 rounded-xl shadow-xl overflow-hidden" role="menu">
+                  <div className="py-2">
+                    <a href="/solutions/tech-partners" role="menuitem" className="block px-4 py-2.5 text-sm hover:bg-dark-800 transition-colors">
+                      <div className="font-medium text-white">Tech Partners & POS</div>
+                      <div className="text-xs text-dark-400 mt-0.5">Embed into your platform</div>
+                    </a>
+                    <a href="/solutions/marketplaces" role="menuitem" className="block px-4 py-2.5 text-sm hover:bg-dark-800 transition-colors">
+                      <div className="font-medium text-white">Marketplaces</div>
+                      <div className="text-xs text-dark-400 mt-0.5">Local & franchise marketplaces</div>
+                    </a>
+                    <a href="/solutions/restaurant-chains" role="menuitem" className="block px-4 py-2.5 text-sm hover:bg-dark-800 transition-colors">
+                      <div className="font-medium text-white">Restaurant Chains</div>
+                      <div className="text-xs text-dark-400 mt-0.5">Multi-location & franchise</div>
+                    </a>
+                    <a href="/solutions/delivery-companies" role="menuitem" className="block px-4 py-2.5 text-sm hover:bg-dark-800 transition-colors">
+                      <div className="font-medium text-white">Delivery Companies</div>
+                      <div className="text-xs text-dark-400 mt-0.5">Fleet management & connections</div>
+                    </a>
+                  </div>
+                </div>
+              )}
+            </div>
 
             {/* Resources dropdown */}
             <div
               className="relative"
               ref={resourcesRef}
-              onMouseEnter={handleResourcesEnter}
-              onMouseLeave={handleResourcesLeave}
-              onFocus={handleResourcesEnter}
-              onBlur={handleResourcesLeave}
+              onMouseEnter={() => handleHoverEnter(setResourcesOpen, resourcesTimeoutRef)}
+              onMouseLeave={() => handleHoverLeave(setResourcesOpen, resourcesTimeoutRef)}
             >
               <button
                 aria-expanded={resourcesOpen}
@@ -85,9 +174,7 @@ export default function GlobalNav() {
                 Resources
                 <svg
                   className={`w-4 h-4 transition-transform duration-200 ${resourcesOpen ? 'rotate-180' : ''}`}
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
+                  fill="none" viewBox="0 0 24 24" stroke="currentColor"
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
@@ -95,8 +182,6 @@ export default function GlobalNav() {
 
               {resourcesOpen && (
                 <div className="absolute right-0 mt-3 w-48 bg-dark-900 border border-dark-700 rounded-xl shadow-xl overflow-hidden" role="menu">
-                  {/* Paths are not locale-prefixed because the global site
-                      serves a single locale (English) via app/(global). */}
                   <div className="py-2">
                     <a href="/docs" role="menuitem" className="block px-4 py-2.5 text-sm text-dark-300 hover:text-white hover:bg-dark-800 transition-colors">
                       Knowledge Base
@@ -111,6 +196,11 @@ export default function GlobalNav() {
                 </div>
               )}
             </div>
+
+            {/* About */}
+            <a href="/about" className="text-sm font-medium text-dark-300 hover:text-white transition-colors">
+              About
+            </a>
 
             {/* Region picker */}
             <div className="relative" ref={regionRef}>
@@ -129,7 +219,6 @@ export default function GlobalNav() {
 
               {regionOpen && (
                 <div className="absolute right-0 mt-3 w-48 bg-dark-900 border border-dark-700 rounded-xl shadow-xl overflow-hidden">
-                  {/* Current */}
                   <div className="px-3 pt-3 pb-1.5">
                     <span className="text-[10px] uppercase tracking-wider text-dark-500 font-semibold">Current</span>
                   </div>
@@ -138,8 +227,6 @@ export default function GlobalNav() {
                     <span className="font-medium">English</span>
                     <span className="ml-auto text-xs text-primary-400">✓</span>
                   </a>
-
-                  {/* Israel */}
                   <div className="px-3 pt-3 pb-1.5 border-t border-dark-700">
                     <span className="text-[10px] uppercase tracking-wider text-dark-500 font-semibold">Israel</span>
                   </div>
@@ -163,7 +250,7 @@ export default function GlobalNav() {
               href="#contact"
               className="px-4 py-2 bg-primary-600 text-white rounded-lg text-sm font-semibold hover:bg-primary-700 transition-colors"
             >
-              Get Started
+              Become a Partner
             </a>
           </div>
 
@@ -188,30 +275,65 @@ export default function GlobalNav() {
         {mobileOpen && (
           <div className="md:hidden py-4 border-t border-dark-800">
             <div className="flex flex-col gap-1">
-              <a href="#features" className="text-dark-300 hover:text-white transition-colors text-sm font-medium px-3 py-2">
-                Features
-              </a>
-              <a href="#contact" className="text-dark-300 hover:text-white transition-colors text-sm font-medium px-3 py-2">
+              {/* Products */}
+              <div className="pt-2">
+                <span className="text-[10px] uppercase tracking-wider text-dark-500 font-semibold px-3">Products</span>
+                <div className="mt-2 flex flex-col gap-1">
+                  <a href="#online-ordering" onClick={() => setMobileOpen(false)} className="text-dark-300 hover:text-white transition-colors text-sm font-medium px-3 py-2">
+                    Online Ordering & Loyalty
+                  </a>
+                  <a href="#delivery-management" onClick={() => setMobileOpen(false)} className="text-dark-300 hover:text-white transition-colors text-sm font-medium px-3 py-2">
+                    Delivery Management
+                  </a>
+                  <a href="#fleet-connect" onClick={() => setMobileOpen(false)} className="text-dark-300 hover:text-white transition-colors text-sm font-medium px-3 py-2">
+                    Fleet Connect & Bidding
+                  </a>
+                </div>
+              </div>
+
+              {/* Solutions */}
+              <div className="mt-3 pt-3 border-t border-dark-800">
+                <span className="text-[10px] uppercase tracking-wider text-dark-500 font-semibold px-3">Solutions</span>
+                <div className="mt-2 flex flex-col gap-1">
+                  <a href="/solutions/tech-partners" onClick={() => setMobileOpen(false)} className="text-dark-300 hover:text-white transition-colors text-sm font-medium px-3 py-2">
+                    Tech Partners & POS
+                  </a>
+                  <a href="/solutions/marketplaces" onClick={() => setMobileOpen(false)} className="text-dark-300 hover:text-white transition-colors text-sm font-medium px-3 py-2">
+                    Marketplaces
+                  </a>
+                  <a href="/solutions/restaurant-chains" onClick={() => setMobileOpen(false)} className="text-dark-300 hover:text-white transition-colors text-sm font-medium px-3 py-2">
+                    Restaurant Chains
+                  </a>
+                  <a href="/solutions/delivery-companies" onClick={() => setMobileOpen(false)} className="text-dark-300 hover:text-white transition-colors text-sm font-medium px-3 py-2">
+                    Delivery Companies
+                  </a>
+                </div>
+              </div>
+
+              <a href="#contact" onClick={() => setMobileOpen(false)} className="text-dark-300 hover:text-white transition-colors text-sm font-medium px-3 py-2 mt-2">
                 Contact
               </a>
+              <a href="/about" onClick={() => setMobileOpen(false)} className="text-dark-300 hover:text-white transition-colors text-sm font-medium px-3 py-2">
+                About Us
+              </a>
 
-              {/* Resources section */}
+              {/* Resources */}
               <div className="mt-3 pt-3 border-t border-dark-800">
                 <span className="text-[10px] uppercase tracking-wider text-dark-500 font-semibold px-3">Resources</span>
                 <div className="mt-2 flex flex-col gap-1">
-                  <a href="/docs" className="text-dark-400 hover:text-white transition-colors text-sm px-3 py-2 rounded-lg mx-1">
+                  <a href="/docs" className="text-dark-400 hover:text-white transition-colors text-sm px-3 py-2">
                     Knowledge Base
                   </a>
-                  <a href="/developers/api" className="text-dark-400 hover:text-white transition-colors text-sm px-3 py-2 rounded-lg mx-1">
+                  <a href="/developers/api" className="text-dark-400 hover:text-white transition-colors text-sm px-3 py-2">
                     API Documentation
                   </a>
-                  <a href="/blog" className="text-dark-400 hover:text-white transition-colors text-sm px-3 py-2 rounded-lg mx-1">
+                  <a href="/blog" className="text-dark-400 hover:text-white transition-colors text-sm px-3 py-2">
                     Blog
                   </a>
                 </div>
               </div>
 
-              {/* Region section */}
+              {/* Region */}
               <div className="mt-3 pt-3 border-t border-dark-800">
                 <span className="text-[10px] uppercase tracking-wider text-dark-500 font-semibold px-3">Region</span>
                 <div className="mt-2 flex flex-col gap-1">

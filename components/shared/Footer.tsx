@@ -17,7 +17,7 @@ export default function Footer({ blogHref = '/blog', docsHref = '/docs', apiDocs
   return (
     <footer id="contact" className="bg-gray-900 text-gray-300 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-5 gap-8 mb-8 text-start">
+        <div className="grid md:grid-cols-6 gap-8 mb-8 text-start">
           {/* Brand */}
           <div>
             <h3 className="text-2xl font-bold text-white mb-4">DelivApp</h3>
@@ -30,9 +30,20 @@ export default function Footer({ blogHref = '/blog', docsHref = '/docs', apiDocs
           <div>
             <h4 className="font-semibold text-white mb-4">{t('product')}</h4>
             <ul className="space-y-2 text-sm">
-              <li><a href="#features" className="hover:text-white transition-colors">{t('features')}</a></li>
-              <li><a href="#solutions" className="hover:text-white transition-colors">{t('solutions')}</a></li>
-              <li><a href="#pricing" className="hover:text-white transition-colors">{t('pricing')}</a></li>
+              <li><a href="#online-ordering" className="hover:text-white transition-colors">Online Ordering</a></li>
+              <li><a href="#delivery-management" className="hover:text-white transition-colors">Delivery Management</a></li>
+              <li><a href="#fleet-connect" className="hover:text-white transition-colors">Fleet Connect & Bidding</a></li>
+            </ul>
+          </div>
+
+          {/* Solutions */}
+          <div>
+            <h4 className="font-semibold text-white mb-4">Solutions</h4>
+            <ul className="space-y-2 text-sm">
+              <li><a href="/solutions/tech-partners" className="hover:text-white transition-colors">Tech Partners & POS</a></li>
+              <li><a href="/solutions/marketplaces" className="hover:text-white transition-colors">Marketplaces</a></li>
+              <li><a href="/solutions/restaurant-chains" className="hover:text-white transition-colors">Restaurant Chains</a></li>
+              <li><a href="/solutions/delivery-companies" className="hover:text-white transition-colors">Delivery Companies</a></li>
             </ul>
           </div>
 
@@ -51,7 +62,7 @@ export default function Footer({ blogHref = '/blog', docsHref = '/docs', apiDocs
           <div>
             <h4 className="font-semibold text-white mb-4">{t('company')}</h4>
             <ul className="space-y-2 text-sm">
-              <li><a href="#" className="hover:text-white transition-colors">{t('about')}</a></li>
+              <li><a href="/about" className="hover:text-white transition-colors">{t('about')}</a></li>
               <li><a href="#" className="hover:text-white transition-colors">{t('careers')}</a></li>
               <li><a href="#contact-form" className="hover:text-white transition-colors">{t('contact')}</a></li>
             </ul>
