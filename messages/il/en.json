@@ -21,7 +21,9 @@
       "compareProviders": "Compare vs Miley",
       "findDelivery": "Find a delivery provider",
       "findMarketer": "Find a marketer",
-      "joinFacebook": "Join our Facebook community"
+      "joinFacebook": "Join our Facebook community",
+      "knowledgeBase": "Knowledge Base",
+      "apiDocs": "API Documentation"
     },
     "deliveryDropdown": {
       "platform": "Fleet Management Platform",
@@ -34,12 +36,24 @@
     "driversDropdown": {
       "findJob": "Find a Job",
       "findJobDesc": "Join 19,000 couriers across Israel"
+    },
+    "resources": "Resources",
+    "resourcesDropdown": {
+      "documentation": "Documentation",
+      "knowledgeBase": "Knowledge Base",
+      "apiDocs": "API Documentation",
+      "blog": "Blog",
+      "tools": "Tools",
+      "compareProviders": "Compare vs Miley",
+      "findDelivery": "Find a delivery provider",
+      "findMarketer": "Find a marketer",
+      "joinFacebook": "Join our Facebook community"
     }
   },
   "hero": {
-    "label": "Online Commerce Infrastructure for Restaurants",
-    "subtitle": "Israel's largest food delivery network",
-    "tagline": "All tools and providers in one place",
+    "label": "Israel's #1 Food Delivery Network",
+    "subtitle": "Sell Online. Deliver Everywhere. Keep Your Customers.",
+    "tagline": "One platform connecting your restaurant to 19 delivery fleets, all ordering channels, and 70+ cities across Israel. We handle the complexity — you focus on the food.",
     "cta": "See How It Works"
   },
   "stats": {
@@ -95,43 +109,48 @@
     }
   },
   "features": {
-    "title": "Complete Infrastructure for Online Food Commerce",
-    "subtitle": "Technology + network access + pre-negotiated partnerships",
-    "ordering": {
-      "title": "Online Ordering",
-      "description": "Website, app, kiosk, and integrations for all your sales channels"
+    "title": "Everything You Need to Run Online Sales & Delivery",
+    "subtitle": "Other platforms give you tools. We give you tools + access to the entire delivery network.",
+    "sellEverywhere": {
+      "title": "Sell Everywhere",
+      "description": "Reach customers on every channel — your website, app, kiosk, and all major marketplaces.",
+      "sub1": "Online ordering website & mobile app",
+      "sub2": "Marketplace integrations (Wolt, 10bis, Haat)",
+      "sub3": "Self-service kiosk for dine-in & takeaway"
     },
-    "loyalty": {
-      "title": "Loyalty Program",
-      "description": "Built-in customer retention tools and rewards system"
+    "deliverWithAnyone": {
+      "title": "Deliver with Anyone",
+      "description": "Access 19 delivery fleets across Israel. We negotiate the agreements — you just pick the best one.",
+      "sub1": "19 fleet providers with automatic selection",
+      "sub2": "Backup fleet when your primary is busy",
+      "sub3": "Pre-negotiated agreements — no paperwork"
     },
-    "delivery": {
-      "title": "Multi-Fleet Delivery",
-      "description": "Access to 19 delivery providers with automatic fleet selection"
-    },
-    "management": {
-      "title": "Order Aggregation",
-      "description": "Single dashboard for all orders from every channel"
-    },
-    "payments": {
-      "title": "Payment Processing",
-      "description": "Integrated payments with automatic reconciliation"
-    },
-    "analytics": {
-      "title": "Analytics & Insights",
-      "description": "Real-time data on orders, customers, and performance"
+    "growYourBusiness": {
+      "title": "Grow Your Business",
+      "description": "Keep customers coming back with built-in loyalty, smart analytics, and seamless payments.",
+      "sub1": "Loyalty program & customer retention",
+      "sub2": "Analytics & insights dashboard",
+      "sub3": "Payment processing with reconciliation"
     }
   },
   "solutions": {
-    "title": "One Platform, Many Tools for Everyone",
-    "subtitle": "Infrastructure for the entire food delivery ecosystem",
+    "title": "Built for Every Player in the Delivery Ecosystem",
+    "subtitle": "Whether you run a restaurant or a delivery fleet — we have what you need",
     "restaurant": {
-      "title": "Restaurants",
-      "description": "From chains to independent restaurants — sell online, choose your fleet, keep your customers"
+      "title": "For Restaurants",
+      "description": "Stop dealing with fleet agreements, integration headaches, and aggregator lock-in. We handle all of that — so you can focus on your food.",
+      "point1": "Access to 19 delivery fleets — we negotiate the agreements",
+      "point2": "All orders from every channel in one dashboard",
+      "point3": "Your own branded ordering — break free from aggregators",
+      "point4": "Loyalty, analytics, and payments built in"
     },
     "delivery": {
-      "title": "Delivery Companies",
-      "description": "Fleet technology, marketplace tools, and access to 2,600 restaurants"
+      "title": "For Delivery Companies",
+      "description": "Fleet management technology + instant access to 2,600 restaurants across Israel.",
+      "point1": "Dispatch, tracking & operations management",
+      "point2": "Access to 2,600 connected restaurants",
+      "point3": "Backup fleet connections for overflow",
+      "point4": "White-label marketplace with OnTime"
     }
   },
   "differentiators": {
@@ -151,9 +170,9 @@
     }
   },
   "cta": {
-    "title": "Ready to simplify your delivery operations?",
-    "subtitle": "Join 2,600 restaurants already powered by DelivApp",
-    "button": "Get Started",
+    "title": "Join 2,600 Restaurants Already on Israel's Largest Delivery Network",
+    "subtitle": "Starting at ₪399/month. Setup included.",
+    "button": "Talk to Us",
     "pricing": "Starting at ₪399/month",
     "stats": {
       "businesses": "2,600 Restaurants",
@@ -415,6 +434,8 @@
     "careers": "Careers",
     "blog": "Blog",
     "docs": "Documentation",
+    "apiDocs": "API Reference",
+    "contact": "Contact",
     "support": "Support",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
@@ -422,6 +443,6 @@
     "features": "Features",
     "solutions": "Solutions",
     "pricing": "Pricing",
-    "tagline": "Online commerce infrastructure for Israel's restaurant market"
+    "tagline": "Israel's #1 food delivery network for restaurants"
   }
 }
