@@ -60,13 +60,13 @@ export default function ProductSection({
             className={`${isLeft ? 'lg:order-1' : 'lg:order-2'}`}
           >
             <div className="relative">
-              <div className="rounded-2xl overflow-hidden shadow-xl border border-cream-200 bg-white">
+              <div className="relative aspect-[7/5] rounded-2xl overflow-hidden shadow-xl border border-cream-200 bg-white">
                 <Image
                   src={imageSrc}
                   alt={imageAlt}
-                  width={700}
-                  height={500}
-                  className="w-full h-auto"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
                 />
               </div>
               {secondaryImage && (
@@ -77,13 +77,15 @@ export default function ProductSection({
                   transition={{ duration: 0.6, delay: 0.3 }}
                   className={`absolute -bottom-6 ${isLeft ? '-right-6' : '-left-6'} w-2/3 rounded-xl overflow-hidden shadow-xl border border-cream-200 bg-white hidden md:block`}
                 >
-                  <Image
-                    src={secondaryImage.src}
-                    alt={secondaryImage.alt}
-                    width={450}
-                    height={350}
-                    className="w-full h-auto"
-                  />
+                  <div className="relative aspect-[4/3]">
+                    <Image
+                      src={secondaryImage.src}
+                      alt={secondaryImage.alt}
+                      fill
+                      sizes="(max-width: 1024px) 66vw, 33vw"
+                      className="object-cover"
+                    />
+                  </div>
                 </motion.div>
               )}
             </div>
