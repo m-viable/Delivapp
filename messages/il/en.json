@@ -370,7 +370,10 @@
       "year1": "Year 1 Total",
       "recommended": "Recommended",
       "savingsLabel": "Your Annual Savings with DelivApp",
-      "perYear": "per year vs cheapest Miley plan"
+      "perYear": "per year vs cheapest Miley plan",
+      "externalFleetsOnly": "External fleets only",
+      "ownDriversIncluded": "Own drivers included",
+      "ordersIncluded": "{count} orders included"
     },
     "advantages": {
       "unlimited": {

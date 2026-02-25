@@ -370,7 +370,10 @@
       "year1": "Итого за год",
       "recommended": "Рекомендуем",
       "savingsLabel": "Ваша годовая экономия с DelivApp",
-      "perYear": "в год по сравнению с Miley"
+      "perYear": "в год по сравнению с Miley",
+      "externalFleetsOnly": "Только внешний автопарк",
+      "ownDriversIncluded": "Собственные курьеры включены",
+      "ordersIncluded": "{count} заказов включено"
     },
     "advantages": {
       "unlimited": {
