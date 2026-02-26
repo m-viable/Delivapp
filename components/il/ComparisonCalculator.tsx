@@ -404,7 +404,7 @@ export default function ComparisonCalculator() {
                       <div>
                         <div className="font-bold text-white text-lg">{calc.plan.name}</div>
                         <div className="text-primary-200 text-sm">
-                          {calc.plan.name.includes('Light') ? 'External fleets only' : 'Own drivers included'}
+                          {calc.plan.name.includes('Light') ? t('calculator.externalFleetsOnly') : t('calculator.ownDriversIncluded')}
                         </div>
                       </div>
                       <span className="px-3 py-1 bg-white/20 text-white text-xs font-medium rounded-full">
@@ -440,7 +440,7 @@ export default function ComparisonCalculator() {
                       <div>
                         <div className="font-bold text-dark-200 text-lg">{calc.plan.name}</div>
                         <div className="text-dark-400 text-sm">
-                          {calc.plan.ordersIncluded.toLocaleString()} orders included
+                          {t('calculator.ordersIncluded', { count: calc.plan.ordersIncluded.toLocaleString() })}
                         </div>
                       </div>
                     </div>

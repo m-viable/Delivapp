@@ -370,7 +370,10 @@
       "year1": "סה״כ שנה 1",
       "recommended": "מומלץ",
       "savingsLabel": "החיסכון השנתי שלך עם DelivApp",
-      "perYear": "בשנה מול תוכנית Miley הזולה ביותר"
+      "perYear": "בשנה מול תוכנית Miley הזולה ביותר",
+      "externalFleetsOnly": "צי חיצוני בלבד",
+      "ownDriversIncluded": "כולל שליחים עצמאיים",
+      "ordersIncluded": "{count} הזמנות כלולות"
     },
     "advantages": {
       "unlimited": {
