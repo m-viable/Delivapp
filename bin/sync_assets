@@ -1,0 +1,6 @@
+#!/bin/bash
+# Sync local assets to Cloudinary.
+# Usage:
+#   bin/sync_assets                          # sync all assets
+#   bin/sync_assets /absolute/path/to/file   # sync single file
+cd "$(dirname "$0")/.." && npx tsx scripts/sync-assets.ts "$@"

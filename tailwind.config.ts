@@ -94,6 +94,9 @@ const config: Config = {
         'float': 'float 6s ease-in-out infinite',
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         'glow': 'glow 3s ease-in-out infinite',
+        'marquee-left': 'marquee-left 30s linear infinite',
+        'marquee-left-slow': 'marquee-left 40s linear infinite',
+        'marquee-right': 'marquee-right 35s linear infinite',
       },
       keyframes: {
         float: {
@@ -103,7 +106,15 @@ const config: Config = {
         glow: {
           '0%, 100%': { opacity: '0.6' },
           '50%': { opacity: '1' },
-        }
+        },
+        'marquee-left': {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
+        'marquee-right': {
+          '0%': { transform: 'translateX(-50%)' },
+          '100%': { transform: 'translateX(0)' },
+        },
       }
     },
   },
