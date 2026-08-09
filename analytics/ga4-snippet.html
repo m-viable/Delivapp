@@ -1,0 +1,47 @@
+<!--
+  Delivapp — GA4 base tag.
+
+  Paste as the FIRST item inside <head>, before any other script. Consent
+  defaults must be set before gtag.js loads, otherwise the first pageview is
+  recorded under the wrong consent state.
+
+  Replace G-XXXXXXXXXX with the real Measurement ID
+  (GA4 Admin -> Data Streams -> Web -> Measurement ID).
+-->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+
+  // Consent Mode v2 defaults. These run before gtag.js so no hit is sent
+  // under an assumed-granted state. Update from the cookie banner with
+  // gtag('consent', 'update', { ... }) once the visitor chooses.
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'granted',
+    wait_for_update: 500
+  });
+
+  // Stricter defaults for regions with an opt-in requirement.
+  gtag('consent', 'default', {
+    region: [
+      'AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE',
+      'IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE',
+      'IS','LI','NO','GB','CH'
+    ],
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500
+  });
+
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX', {
+    // Send the pageview manually so SPA route changes and the initial load
+    // go through the same code path in analytics/track.js.
+    send_page_view: false
+  });
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>

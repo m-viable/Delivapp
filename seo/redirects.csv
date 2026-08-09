@@ -1,0 +1,25 @@
+old_url,new_url,notes
+# Wix -> new site redirect map. One row per old URL that has ever been indexed
+# or linked. Both columns take absolute URLs including the scheme.
+#
+# How to build the inventory (do all three, then dedupe):
+#   1. Search Console on the OLD property -> Pages -> export every indexed URL.
+#   2. Search Console -> Performance -> Pages -> export the last 16 months,
+#      which catches pages that earn traffic but have dropped out of the
+#      indexed list.
+#   3. The Wix sitemap at https://www.delivapp.com/sitemap.xml, saved before
+#      the DNS cutover. After the cutover it is gone and cannot be recovered.
+#
+# Rules:
+#   - 301, not 302. A 302 does not pass ranking signals.
+#   - Redirect to the closest equivalent page, never blanket-to-homepage.
+#     Google treats a homepage catch-all as a soft 404 and drops the signal.
+#   - One hop. Chained redirects lose equity and slow crawling.
+#   - If no equivalent exists, leave new_url empty and let it 410. An honest
+#     410 removes the URL faster than a redirect to something irrelevant.
+#
+# Verify with: node scripts/verify-redirects.mjs seo/redirects.csv
+#
+# Example rows, delete once real ones are added:
+https://www.delivapp.com/post/old-blog-slug,https://www.delivapp.com/blog/old-blog-slug,Wix blog prefix dropped
+https://www.delivapp.com/discontinued-feature,,No equivalent — should 410

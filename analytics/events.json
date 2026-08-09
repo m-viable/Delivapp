@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "notes": "Spec of record for Delivapp analytics events. analytics/track.js validates against this file in debug mode. Keep names snake_case: GA4 lowercases and normalizes them anyway, and mixed casing produces duplicate-looking events in reports.",
+  "events": [
+    {
+      "name": "page_view",
+      "description": "Fired on initial load and on every client-side route change. Sent manually because the base snippet sets send_page_view: false.",
+      "params": [
+        { "name": "page_location", "type": "string", "required": true, "description": "Full URL including query string." },
+        { "name": "page_title", "type": "string", "required": true, "description": "document.title at the time of the view." },
+        { "name": "page_referrer", "type": "string", "required": false, "description": "Previous URL. On SPA transitions this is the prior in-app route, not the external referrer." }
+      ]
+    },
+    {
+      "name": "cta_click",
+      "description": "Any click on a primary or secondary call-to-action. The single event that makes CTA placement comparable across pages.",
+      "params": [
+        { "name": "cta_id", "type": "string", "required": true, "description": "Stable identifier for the CTA, e.g. 'book_demo_hero'. Must not change when copy changes." },
+        { "name": "cta_text", "type": "string", "required": false, "description": "Visible label at click time. Useful for spotting copy tests." },
+        { "name": "placement", "type": "string", "required": true, "description": "Where on the page: hero, nav, pricing_table, footer, sticky_bar." }
+      ]
+    },
+    {
+      "name": "demo_request_start",
+      "description": "Visitor interacts with the demo form for the first time in a session. Pairs with demo_request_submit to give a form completion rate.",
+      "params": [
+        { "name": "form_id", "type": "string", "required": true, "description": "Identifier of the form instance, e.g. 'demo_main'." }
+      ]
+    },
+    {
+      "name": "demo_request_submit",
+      "description": "Demo form submitted successfully. This is the primary conversion — mark it as a key event in GA4.",
+      "params": [
+        { "name": "form_id", "type": "string", "required": true, "description": "Identifier of the form instance." },
+        { "name": "business_type", "type": "string", "required": false, "description": "Self-reported segment if the form collects it, e.g. restaurant, grocery, courier_fleet." }
+      ]
+    },
+    {
+      "name": "contact_form_submit",
+      "description": "General contact or sales enquiry submitted. Distinct from demo_request_submit so the two funnels stay separable.",
+      "params": [
+        { "name": "form_id", "type": "string", "required": true, "description": "Identifier of the form instance." }
+      ]
+    },
+    {
+      "name": "pricing_view",
+      "description": "Pricing content became visible. Fired on intersection rather than page load, so it also captures pricing sections embedded in other pages.",
+      "params": [
+        { "name": "plan_group", "type": "string", "required": false, "description": "Which pricing block was seen, if the page has more than one." }
+      ]
+    },
+    {
+      "name": "outbound_click",
+      "description": "Click on a link to a different origin. Covers app login, docs, and social links.",
+      "params": [
+        { "name": "link_url", "type": "string", "required": true, "description": "Destination URL." },
+        { "name": "link_domain", "type": "string", "required": true, "description": "Destination hostname, so reports group without parsing URLs." }
+      ]
+    },
+    {
+      "name": "file_download",
+      "description": "Download of a case study, spec sheet, or other gated or ungated asset.",
+      "params": [
+        { "name": "file_name", "type": "string", "required": true, "description": "File name including extension." },
+        { "name": "file_extension", "type": "string", "required": true, "description": "Extension without the dot, e.g. pdf." }
+      ]
+    }
+  ]
+}

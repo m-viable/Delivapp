@@ -1,0 +1,26 @@
+# Delivapp — production robots.txt
+# Serve at https://www.delivapp.com/robots.txt
+#
+# Replace www.delivapp.com below if the production origin differs.
+#
+# Note: robots.txt controls crawling, not indexing. A disallowed URL can still
+# appear in results if it is linked from elsewhere. To keep a page out of the
+# index, let it be crawled and serve <meta name="robots" content="noindex">.
+
+User-agent: *
+Allow: /
+
+# Internal search results — infinite URL space, no value in the index.
+Disallow: /search
+Disallow: /*?s=
+Disallow: /*?q=
+
+# Wix leftovers. Wix serves the same content under these paths, which reads as
+# duplicate content while the old site is still resolving.
+Disallow: /_api/
+Disallow: /_partials/
+
+# Tracking parameters. Keep these crawlable but canonicalised in <head>;
+# blocking them here would stop Google seeing the canonical tag at all.
+
+Sitemap: https://www.delivapp.com/sitemap.xml
