@@ -1,9 +1,12 @@
+import { createRequire } from 'node:module';
 import { detectWall, visibleText } from './http.js';
+
+const require = createRequire(import.meta.url);
 
 /** Human-browser check with Playwright. Optional: returns {skipped} when unavailable. */
 export async function browserCheck(url, { timeout = 20000 } = {}) {
   let chromium;
-  try { ({ chromium } = await import('playwright')); } catch { return { skipped: 'playwright not installed' }; }
+  try { ({ chromium } = require('playwright')); } catch { return { skipped: 'playwright not installed' }; }
   let browser;
   try {
     browser = await chromium.launch({ args: ['--no-sandbox'] });
